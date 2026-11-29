@@ -1,0 +1,3383 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Bintang Pintar — Aplikasi permainan pendidikan kanak-kanak (4–9 tahun) 100% offline.">
+  <title>Bintang Pintar — Main Sambil Belajar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M32 10l6.6 13.4 14.8 2.1-10.7 10.4 2.5 14.7L32 43.7l-13.2 6.9 2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23FBBF24' stroke='%23FFFFFF' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --bg-elevated: #FFFFFF;
+      --bg-soft: #EEF2FF;
+      --bg-muted: #F1F5F9;
+      --text: #1E1B4B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: #E0E7FF;
+      --secondary: #0EA5E9;
+      --accent: #F59E0B;
+      --accent-soft: #FEF3C7;
+      --success: #16A34A;
+      --success-soft: #DCFCE7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --pro-bg: linear-gradient(135deg, #F59E0B, #EA580C);
+      --shadow-sm: 0 2px 8px rgba(30, 27, 75, 0.06);
+      --shadow-md: 0 8px 24px rgba(30, 27, 75, 0.10);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --nav-height: 70px;
+      --header-height: 62px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F172A;
+      --bg-elevated: #1E293B;
+      --bg-soft: #1E1B4B;
+      --bg-muted: #334155;
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --primary: #818CF8;
+      --primary-hover: #6366F1;
+      --primary-soft: #312E81;
+      --secondary: #38BDF8;
+      --accent: #FBBF24;
+      --accent-soft: #451A03;
+      --success: #4ADE80;
+      --success-soft: #14532D;
+      --danger: #F87171;
+      --danger-soft: #7F1D1D;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--header-height);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pro-pill-btn {
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--pro-bg);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 rgba(180, 83, 9, 0.35);
+      transition: transform 0.12s ease;
+    }
+
+    .pro-pill-btn.is-pro {
+      background: var(--success);
+      box-shadow: 0 3px 0 rgba(22, 101, 52, 0.35);
+    }
+
+    .pro-pill-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Main Content */
+    .app-main {
+      flex: 1;
+      padding: 14px 14px calc(var(--nav-height) + 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.3s ease;
+    }
+
+    .pop-in {
+      animation: popIn 0.28s ease;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .hero-card {
+      background: linear-gradient(135deg, #3730A3 0%, #0369A1 100%);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-greeting {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .hero-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin: 2px 0 4px;
+      line-height: 1.2;
+    }
+
+    .rank-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .star-counter {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 8px 12px;
+      text-align: center;
+      min-width: 78px;
+      flex-shrink: 0;
+    }
+
+    .star-counter-val {
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .star-counter-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .hero-progress-wrap {
+      margin-top: 12px;
+    }
+
+    .hero-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      opacity: 0.95;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #FBBF24;
+      transition: width 0.35s ease;
+    }
+
+    .progress-track.neutral {
+      background: var(--bg-muted);
+    }
+
+    .progress-track.neutral .progress-fill {
+      background: var(--primary);
+    }
+
+    .quota-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .quota-banner.pro-active {
+      background: var(--success-soft);
+      border-color: rgba(22, 163, 74, 0.35);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    /* Game Hub Cards */
+    .games-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .game-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .game-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .game-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .game-icon-math { background: #DBEAFE; color: #1D4ED8; }
+    .game-icon-memory { background: #FCE7F3; color: #BE185D; }
+    .game-icon-spell { background: #FEF3C7; color: #B45309; }
+
+    [data-theme="dark"] .game-icon-math { background: #1E3A8A; color: #93C5FD; }
+    [data-theme="dark"] .game-icon-memory { background: #831843; color: #F9A8D4; }
+    [data-theme="dark"] .game-icon-spell { background: #78350F; color: #FCD34D; }
+
+    .game-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .game-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 2px;
+    }
+
+    .game-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .level-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .level-btn {
+      min-height: 48px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .level-btn:active {
+      transform: scale(0.96);
+    }
+
+    .level-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .level-btn .lvl-age {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .level-btn.locked-pro {
+      background: var(--accent-soft);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .pro-tag {
+      display: inline-block;
+      background: var(--pro-bg);
+      color: #FFFFFF;
+      font-size: 0.62rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+    }
+
+    /* Active Game Stage */
+    .game-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(49, 46, 129, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(20, 83, 45, 0.35);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-pro {
+      background: var(--pro-bg);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(154, 52, 18, 0.35);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .stage-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .prompt-box {
+      background: var(--bg-soft);
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .math-equation {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--text);
+    }
+
+    .visual-counters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .counter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      justify-content: center;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-btn {
+      min-height: 62px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      font-size: 1.25rem;
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-btn:active {
+      transform: translateY(2px);
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.92;
+      cursor: default;
+    }
+
+    /* Memory Board */
+    .memory-grid {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .memory-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .memory-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .mem-card {
+      aspect-ratio: 1 / 1.08;
+      min-height: 76px;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 0 rgba(49, 46, 129, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .mem-card.flipped, .mem-card.matched {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mem-card.matched {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .mem-card-word {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+      word-break: break-word;
+    }
+
+    /* Spelling Word Builder */
+    .spell-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+
+    .spell-slot {
+      min-width: 40px;
+      height: 46px;
+      padding: 0 8px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .spell-slot.missing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .spell-slot.filled {
+      border-color: var(--primary);
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .letter-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .letter-tile {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .letter-tile:disabled {
+      opacity: 0.35;
+      transform: scale(0.94);
+    }
+
+    /* Badges Grid */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .badge-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-card.locked {
+      opacity: 0.62;
+      filter: grayscale(0.75);
+    }
+
+    .badge-card.unlocked {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-name {
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .badge-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Progress & Chart */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .summary-box {
+      background: var(--bg-muted);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .summary-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .summary-lbl {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .chart-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding-top: 6px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+    }
+
+    .history-meta {
+      min-width: 0;
+    }
+
+    .history-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .history-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .history-score {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 14px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Forms & Settings */
+    .form-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .text-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 640px;
+      height: var(--nav-height);
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px env(safe-area-inset-bottom, 6px);
+      z-index: 45;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-item {
+      min-height: 48px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: popIn 0.2s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .compare-table th:not(:first-child),
+    .compare-table td:not(:first-child) {
+      text-align: center;
+    }
+
+    .price-banner {
+      background: var(--accent-soft);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg-elevated);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      animation: popIn 0.2s ease;
+    }
+
+    .toast.success { background: #15803D; color: #FFFFFF; }
+    .toast.error { background: #B91C1C; color: #FFFFFF; }
+    .toast.info { background: #4338CA; color: #FFFFFF; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 380px) {
+      .brand-sub { display: none; }
+      .math-equation { font-size: 1.8rem; }
+      .choice-btn { font-size: 1.1rem; min-height: 56px; }
+      .badges-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z" fill="#FBBF24" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="headerBrandName">Bintang Pintar</span>
+          <span class="brand-sub" id="headerSubtitle">Main Sambil Belajar (4–9 Thn)</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="pro-pill-btn" id="headerProBtn" aria-label="Pro Plan">PRO</button>
+        <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="Sound"></button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Theme"></button>
+        <button type="button" class="icon-btn" id="langToggleBtn" aria-label="Language">EN</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+      <!-- VIEW 1: PLAY HUB -->
+      <section class="view-section active" id="view-play">
+        <div class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="hero-greeting" id="heroGreeting">Hai Adik Hebat!</div>
+              <div class="hero-name" id="heroKidName">Adik Pintar</div>
+              <div class="rank-chip" id="heroRankChip">Tahap 1 • Tunas Kecil</div>
+            </div>
+            <div class="star-counter">
+              <div class="star-counter-val">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>
+                <span id="heroStars">0</span>
+              </div>
+              <div class="star-counter-lbl" id="heroStarsLabel">Bintang</div>
+            </div>
+          </div>
+          <div class="hero-progress-wrap">
+            <div class="hero-progress-meta">
+              <span id="heroNextRankLabel">Seterusnya: Peneroka Pintar</span>
+              <span id="heroXpText">0 / 25</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="heroXpBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quota-banner" id="quotaBanner">
+          <span id="quotaText">Pusingan percuma hari ini: 10 / 10</span>
+          <button type="button" class="pro-tag" id="quotaUpgradeBtn">UPGRADE PRO</button>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title" id="chooseGameTitle">Pilih Permainan</h2>
+        </div>
+
+        <div class="games-grid">
+          <!-- Mini Game 1: Math -->
+          <article class="game-card">
+            <div class="game-card-top">
+              <div class="game-icon-box game-icon-math" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <path d="M5 7h6M8 4v6M14 7h6M5 17h6M14 15l5 5M19 15l-5 5"/>
+                </svg>
+              </div>
+              <div class="game-info">
+                <h3 class="game-title" id="gameMathTitle">Kira Pantas</h3>
+                <p class="game-desc" id="gameMathDesc">Kira objek visual, tambah, tolak & darab pantas.</p>
+              </div>
+            </div>
+            <div class="level-btn-row" id="mathLevelBtns"></div>
+          </article>
+
+          <!-- Mini Game 2: Memory -->
+          <article class="game-card">
+            <div class="game-card-top">
+              <div class="game-icon-box game-icon-memory" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+                  <rect x="3" y="4" width="11" height="14" rx="2.5"/>
+                  <path d="M10 8h11v12a2 2 0 0 1-2 2h-9"/>
+                  <path d="M8.5 9.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <div class="game-info">
+                <h3 class="game-title" id="gameMemoryTitle">Padanan Memori</h3>
+                <p class="game-desc" id="gameMemoryDesc">Cari pasangan kad haiwan, buah & bentuk comel.</p>
+              </div>
+            </div>
+            <div class="level-btn-row" id="memoryLevelBtns"></div>
+          </article>
+
+          <!-- Mini Game 3: Spelling & Colors -->
+          <article class="game-card">
+            <div class="game-card-top">
+              <div class="game-icon-box game-icon-spell" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19L9.5 5 15 19M6 15h7"/>
+                  <circle cx="18.5" cy="15.5" r="3.5" fill="currentColor" opacity="0.25"/>
+                  <path d="M16.5 9.5l4-4"/>
+                </svg>
+              </div>
+              <div class="game-info">
+                <h3 class="game-title" id="gameSpellTitle">Teka Ejaan & Warna</h3>
+                <p class="game-desc" id="gameSpellDesc">Kenal warna, bentuk & susun huruf ejaan BM/EN.</p>
+              </div>
+            </div>
+            <div class="level-btn-row" id="spellLevelBtns"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ACTIVE GAME ARENA -->
+      <section class="view-section" id="view-arena">
+        <div class="card">
+          <div class="game-stage-header">
+            <button type="button" class="btn btn-secondary btn-sm" id="arenaBackBtn">← Kembali</button>
+            <div class="stage-stats" id="arenaStats"></div>
+          </div>
+          <div style="margin-top: 10px;">
+            <div class="progress-track neutral">
+              <div class="progress-fill" id="arenaProgressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="arenaBody"></div>
+      </section>
+
+      <!-- VIEW 3: BADGES -->
+      <section class="view-section" id="view-badges">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="badgesTitle">Koleksi Lencana Ganjaran</h2>
+            <span class="stat-pill" id="badgesCountPill">0 / 8</span>
+          </div>
+          <p class="game-desc" id="badgesSubtitle">Kumpul bintang dan lengkapkan cabaran untuk membuka semua lencana!</p>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </section>
+
+      <!-- VIEW 4: PROGRESS & PARENT DASHBOARD -->
+      <section class="view-section" id="view-progress">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="progressTitle">Prestasi Pembelajaran</h2>
+          </div>
+          <div class="summary-grid" id="progressSummaryGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title" id="chartTitle">Bintang Mengikut Permainan</h3>
+          </div>
+          <div class="chart-wrap" id="starsChartContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3 class="section-title" id="historyTitle">Rekod Pusingan Terkini</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="loadSampleBtn">Data Contoh</button>
+          </div>
+          <div class="filter-row" id="historyFilterRow" style="margin: 10px 0;"></div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SETTINGS & PRO -->
+      <section class="view-section" id="view-settings">
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="profileCardTitle">Profil Kanak-Kanak</h2>
+          </div>
+          <div class="form-row" style="margin-top: 10px;">
+            <label for="kidNameInput" class="sr-only">Nama Anak</label>
+            <input type="text" id="kidNameInput" class="text-input" maxlength="24" placeholder="Contoh: Aisyah">
+            <button type="button" class="btn btn-primary" id="saveKidNameBtn">Simpan</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="planCardTitle">Status Pelan & Akses PRO</h2>
+            <span class="pro-tag" id="settingsPlanBadge">PERCUMA</span>
+          </div>
+          <p class="game-desc" id="settingsPlanDesc" style="margin: 8px 0 12px;"></p>
+          <div class="btn-stack">
+            <button type="button" class="btn btn-pro btn-block" id="openUpgradeFromSettingsBtn">Naik Taraf ke PRO / Masukkan Kod</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="prefsCardTitle">Tetapan Aplikasi</h2>
+          </div>
+          <div class="setting-row">
+            <span id="prefSoundLabel">Kesan Bunyi Ceria</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="prefSoundBtn">Aktif</button>
+          </div>
+          <div class="setting-row">
+            <span id="prefThemeLabel">Mod Paparan</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="prefThemeBtn">Terang</button>
+          </div>
+          <div class="setting-row">
+            <span id="prefLangLabel">Bahasa Antaramuka</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="prefLangBtn">BM</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title" id="dataCardTitle">Sandaran & Pengurusan Data</h2>
+          </div>
+          <p class="game-desc" id="dataCardDesc" style="margin: 6px 0 12px;">Semua kemajuan disimpan secara selamat di peranti ini (100% offline).</p>
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-secondary" id="exportJsonBtn">Eksport JSON</button>
+            <button type="button" class="btn btn-secondary" id="importJsonBtn">Import JSON</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="sr-only">
+          <div style="margin-top: 10px;">
+            <button type="button" class="btn btn-danger btn-block" id="openResetModalBtn">Tetapkan Semula Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button type="button" class="nav-item active" data-tab="play" id="navPlay">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span id="navPlayLabel">Main</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="badges" id="navBadges">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5"/></svg>
+        <span id="navBadgesLabel">Lencana</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="progress" id="navProgress">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="13" rx="1"/><rect x="16" y="4" width="3" height="16" rx="1"/></svg>
+        <span id="navProgressLabel">Rekod</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="settings" id="navSettings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span id="navSettingsLabel">Tetapan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: UPGRADE PRO -->
+  <div class="modal-backdrop" id="upgradeModal" role="dialog" aria-modal="true" aria-labelledby="upgradeModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 class="modal-title" id="upgradeModalTitle">Buka Akses Penuh PRO</h2>
+        <button type="button" class="icon-btn" id="closeUpgradeModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="price-banner" id="upgradePriceBanner">RM19 • Bayaran Sekali Sahaja</div>
+
+      <table class="compare-table" aria-label="Plan Comparison">
+        <thead>
+          <tr>
+            <th id="cmpFeatureCol">Ciri</th>
+            <th id="cmpFreeCol">Percuma</th>
+            <th id="cmpProCol">PRO</th>
+          </tr>
+        </thead>
+        <tbody id="compareTableBody"></tbody>
+      </table>
+
+      <div class="btn-stack">
+        <a id="payNowLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-pro btn-block" style="text-decoration: none;">Bayar Terus Sekarang</a>
+        <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-block" style="text-decoration: none;">WhatsApp Pemilik (Minta Kod)</a>
+      </div>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <div style="font-weight: 800; font-size: 0.86rem; margin-bottom: 8px;" id="redeemTitle">Sudah ada Kod Akses PRO?</div>
+        <div class="form-row">
+          <label for="proCodeInput" class="sr-only">Kod Akses Pro</label>
+          <input type="text" id="proCodeInput" class="text-input" placeholder="Masukkan kod (cth: DEMO-PRO)">
+          <button type="button" class="btn btn-primary" id="redeemCodeBtn">Aktifkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ROUND COMPLETE -->
+  <div class="modal-backdrop" id="roundModal" role="dialog" aria-modal="true" aria-labelledby="roundModalTitle">
+    <div class="modal-box" style="text-align: center;">
+      <div id="roundStarsGraphic" style="display: flex; justify-content: center; gap: 8px;"></div>
+      <h2 class="modal-title" id="roundModalTitle">Syabas! Pusingan Tamat!</h2>
+      <p class="game-desc" id="roundModalSummary"></p>
+      <div id="roundNewBadges" style="display: none; padding: 10px; border-radius: 12px; background: var(--accent-soft); font-weight: 800; font-size: 0.86rem;"></div>
+      <div class="btn-grid-2">
+        <button type="button" class="btn btn-secondary" id="roundHomeBtn">Ke Utama</button>
+        <button type="button" class="btn btn-primary" id="roundReplayBtn">Main Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RESET CONFIRMATION -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 class="modal-title" id="resetModalTitle">Tetapkan Semula Data?</h2>
+        <button type="button" class="icon-btn" id="closeResetModalBtn" aria-label="Close">✕</button>
+      </div>
+      <p class="game-desc" id="resetModalDesc">Semua bintang, lencana dan rekod permainan akan dipadam dari peranti ini. Status PRO tidak akan dipadam.</p>
+      <div class="btn-grid-2">
+        <button type="button" class="btn btn-secondary" id="cancelResetBtn">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Ya, Padam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. APP_CONFIG — KEMAS KINI TETAPAN JUALAN DI SINI SAHAJA
+       ========================================================================= */
+    const APP_CONFIG = {
+      brandName: 'Bintang Pintar',
+      appVersion: '2.0.0',
+      proPriceDisplay: {
+        bm: 'RM19 • Bayaran Sekali Sahaja (Akses Seumur Hidup)',
+        en: 'RM19 • One-Time Payment (Lifetime Access)'
+      },
+      paymentUrl: 'https://toyyibpay.com/contoh-bintang-pintar',
+      whatsappNumber: '60123456789',
+      whatsappMessage: {
+        bm: 'Hai! Saya berminat untuk dapatkan Kod Akses PRO bagi aplikasi Bintang Pintar.',
+        en: 'Hi! I would like to get the PRO Access Code for the Bintang Pintar app.'
+      },
+      // Nota jujur: Pengesahan kod client-side sesuai untuk produk digital ringan (zero-backend) dan bukan keselamatan tahap pelayan.
+      proCodes: ['BINTANG2026', 'PINTARPRO', 'DEMO-PRO'],
+      freeLimits: {
+        maxDailyRounds: 10,
+        unlockedLevels: [1, 2],
+        maxHistoryItems: 10
+      }
+    };
+
+    /* =========================================================================
+       2. SCHEMA_VERSION & STORAGE KEY
+       ========================================================================= */
+    const SCHEMA_VERSION = 2;
+    const STORAGE_KEY = 'bintang_pintar_v2_state';
+
+    /* =========================================================================
+       3. I18N_DICT — KAMUS DWIBAHASA SIMETRI PENUH (BM & EN)
+       ========================================================================= */
+    const I18N_DICT = {
+      bm: {
+        appSubtitle: 'Main Sambil Belajar (4–9 Thn)',
+        heroGreeting: 'Hai Adik Hebat!',
+        defaultKidName: 'Adik Pintar',
+        starsLabel: 'Bintang',
+        nextRank: 'Seterusnya',
+        maxRankReached: 'Tahap Tertinggi Dicapai!',
+        quotaFree: 'Pusingan percuma hari ini',
+        quotaPro: 'Pelan PRO Aktif • Pusingan Tanpa Had & Semua Tahap Terbuka',
+        upgradeBtnShort: 'NAIK TARAF',
+        proActiveShort: 'PRO ✓',
+        chooseGame: 'Pilih Permainan',
+        gameMathTitle: 'Kira Pantas',
+        gameMathDesc: 'Kira objek visual, tambah, tolak & darab pantas.',
+        gameMemoryTitle: 'Padanan Memori',
+        gameMemoryDesc: 'Cari pasangan kad haiwan, buah & bentuk comel.',
+        gameSpellTitle: 'Teka Ejaan & Warna',
+        gameSpellDesc: 'Kenal warna, bentuk & susun huruf ejaan BM/EN.',
+        lvl1Label: 'Tahap 1',
+        lvl2Label: 'Tahap 2',
+        lvl3Label: 'Tahap 3',
+        age45: '4–5 Thn',
+        age67: '6–7 Thn',
+        age89: '8–9 Thn',
+        navPlay: 'Main',
+        navBadges: 'Lencana',
+        navProgress: 'Rekod',
+        navSettings: 'Tetapan',
+        backBtn: '← Kembali',
+        questionLabel: 'Soalan',
+        streakLabel: 'Kombo',
+        movesLabel: 'Langkah',
+        pairsLabel: 'Pasangan',
+        mathCountHint: 'Berapakah jumlah semuanya?',
+        mathSolveHint: 'Pilih jawapan yang betul!',
+        colorPrompt: 'Apakah warna objek ini?',
+        shapePrompt: 'Apakah bentuk ini?',
+        missingLetterPrompt: 'Pilih huruf yang hilang:',
+        wordBuilderPrompt: 'Susun huruf menjadi perkataan betul:',
+        clearWordBtn: 'Padam',
+        checkWordBtn: 'Semak',
+        hintBtn: 'Petunjuk',
+        correctFeedback: 'Betul! Hebat! +1 ★',
+        wrongFeedback: 'Cuba lagi ya! Jawapan:',
+        spellWrongFeedback: 'Belum tepat, cuba susun semula!',
+        roundCompleteTitle: 'Syabas! Pusingan Tamat!',
+        roundSummaryMath: 'Skor {score}/{total} • Peroleh +{stars} Bintang!',
+        roundSummaryMemory: 'Siap dalam {moves} langkah • Peroleh +{stars} Bintang!',
+        roundNewBadgePrefix: 'Lencana Baharu Dibuka:',
+        btnHome: 'Ke Utama',
+        btnReplay: 'Main Lagi',
+        badgesTitle: 'Koleksi Lencana Ganjaran',
+        badgesSubtitle: 'Kumpul bintang dan lengkapkan cabaran untuk membuka semua lencana!',
+        badgeUnlocked: 'Dibuka',
+        badgeLocked: 'Terkunci',
+        progressTitle: 'Prestasi Pembelajaran',
+        statTotalStars: 'Jumlah Bintang',
+        statRoundsPlayed: 'Pusingan',
+        statAvgAcc: 'Ketepatan',
+        chartTitle: 'Bintang Mengikut Permainan',
+        historyTitle: 'Rekod Pusingan Terkini',
+        loadSampleBtn: 'Data Contoh',
+        filterAll: 'Semua',
+        filterMath: 'Kira',
+        filterMemory: 'Memori',
+        filterSpell: 'Ejaan',
+        emptyHistory: 'Belum ada rekod lagi. Jom main satu pusingan atau muat data contoh!',
+        profileCardTitle: 'Profil Kanak-Kanak',
+        kidNamePlaceholder: 'Contoh: Aisyah',
+        saveBtn: 'Simpan',
+        planCardTitle: 'Status Pelan & Akses PRO',
+        planFreeBadge: 'PERCUMA',
+        planProBadge: 'PRO AKTIF',
+        planFreeDesc: 'Versi Percuma membuka Tahap 1 & 2 semua permainan (10 pusingan/hari). Naik taraf PRO untuk Tahap 3 (8–9 tahun), pusingan tanpa had & rekod penuh.',
+        planProDesc: 'Terima kasih! Semua tahap (termasuk Tahap 3), pusingan tanpa had dan lencana Juara PRO telah dibuka sepenuhnya.',
+        openUpgradeBtn: 'Naik Taraf ke PRO / Masukkan Kod',
+        prefsCardTitle: 'Tetapan Aplikasi',
+        prefSoundLabel: 'Kesan Bunyi Ceria',
+        prefThemeLabel: 'Mod Paparan',
+        prefLangLabel: 'Bahasa Antaramuka',
+        soundOn: 'Aktif',
+        soundOff: 'Senyap',
+        themeLight: 'Terang',
+        themeDark: 'Gelap',
+        dataCardTitle: 'Sandaran & Pengurusan Data',
+        dataCardDesc: 'Semua kemajuan disimpan secara selamat di peranti ini (100% offline).',
+        exportJsonBtn: 'Eksport JSON',
+        importJsonBtn: 'Import JSON',
+        openResetModalBtn: 'Tetapkan Semula Data',
+        upgradeModalTitle: 'Buka Akses Penuh PRO',
+        cmpFeatureCol: 'Ciri',
+        cmpFreeCol: 'Percuma',
+        cmpProCol: 'PRO',
+        cmpRow1: '3 Mini-Game (Tahap 1 & 2)',
+        cmpRow2: 'Tahap 3 Cabaran Pintar (8–9 Thn)',
+        cmpRow3: 'Had Pusingan Harian',
+        cmpRow4: 'Rekod Sejarah Pembelajaran',
+        cmpRow5: 'Lencana Khas Juara PRO',
+        cmpFreeVal3: '10 / hari',
+        cmpProVal3: 'Tanpa Had',
+        cmpFreeVal4: '10 rekod',
+        cmpProVal4: 'Tanpa Had',
+        payNowBtn: 'Bayar Terus Sekarang',
+        whatsappBtn: 'WhatsApp Pemilik (Minta Kod)',
+        redeemTitle: 'Sudah ada Kod Akses PRO?',
+        proCodePlaceholder: 'Masukkan kod (cth: DEMO-PRO)',
+        redeemBtn: 'Aktifkan',
+        resetModalTitle: 'Tetapkan Semula Data?',
+        resetModalDesc: 'Semua bintang, lencana dan rekod permainan akan dipadam dari peranti ini. Status PRO tidak akan dipadam.',
+        cancelBtn: 'Batal',
+        confirmResetBtn: 'Ya, Padam',
+        toastSavedName: 'Nama profil dikemas kini!',
+        toastNameEmpty: 'Sila masukkan nama anak terlebih dahulu.',
+        toastProUnlocked: 'Tahniah! Akses PRO berjaya diaktifkan!',
+        toastProInvalid: 'Kod akses tidak sah. Sila semak semula.',
+        toastDailyLimit: 'Had 10 pusingan percuma hari ini telah tamat. Naik taraf PRO untuk main tanpa had!',
+        toastProLevelLocked: 'Tahap 3 ialah ciri PRO! Buka akses PRO untuk cabaran 8–9 tahun.',
+        toastExportOk: 'Sandaran JSON berjaya dimuat turun.',
+        toastImportOk: 'Sandaran JSON berjaya dipulihkan!',
+        toastImportErr: 'Fail JSON tidak sah atau rosak. Data asal dikekalkan.',
+        toastResetOk: 'Semua rekod & bintang telah ditetapkan semula.',
+        toastSampleLoaded: 'Data contoh berjaya dimuatkan!',
+        toastStorageErr: 'Storan pelayar penuh. Cuba eksport & padam rekod lama.',
+        toastLangChanged: 'Bahasa ditukar ke Bahasa Melayu.',
+        rank1: 'Tunas Kecil',
+        rank2: 'Peneroka Pintar',
+        rank3: 'Wira Ilmu',
+        rank4: 'Juara Bintang',
+        rank5: 'Legenda Pintar',
+        badge1Name: 'Langkah Pertama',
+        badge1Desc: 'Tamatkan 1 pusingan permainan.',
+        badge2Name: 'Kombo Hebat',
+        badge2Desc: 'Capai 5 jawapan betul berturut-turut.',
+        badge3Name: 'Jaguh Kira',
+        badge3Desc: 'Tamatkan 3 pusingan Kira Pantas.',
+        badge4Name: 'Ingatan Tajam',
+        badge4Desc: 'Tamatkan 3 pusingan Padanan Memori.',
+        badge5Name: 'Pakar Ejaan',
+        badge5Desc: 'Tamatkan 3 pusingan Teka Ejaan & Warna.',
+        badge6Name: 'Pengumpul Bintang',
+        badge6Desc: 'Kumpul sekurang-kurangnya 40 bintang.',
+        badge7Name: 'Peneroka 3 Dunia',
+        badge7Desc: 'Main kesemua 3 jenis mini-game.',
+        badge8Name: 'Juara PRO',
+        badge8Desc: 'Aktifkan pelan PRO Bintang Pintar.',
+        colorRed: 'Merah',
+        colorBlue: 'Biru',
+        colorYellow: 'Kuning',
+        colorGreen: 'Hijau',
+        colorPurple: 'Ungu',
+        colorOrange: 'Jingga',
+        shapeCircle: 'Bulatan',
+        shapeSquare: 'Segi Empat',
+        shapeTriangle: 'Segi Tiga',
+        shapeStar: 'Bintang',
+        shapeHeart: 'Hati',
+        shapeDiamond: 'Berlian',
+        itemCat: 'Kucing',
+        itemDog: 'Anjing',
+        itemApple: 'Epal',
+        itemSun: 'Matahari',
+        itemFish: 'Ikan',
+        itemCar: 'Kereta',
+        itemBook: 'Buku',
+        itemTree: 'Pokok',
+        itemDuck: 'Itik',
+        itemBall: 'Bola',
+        itemMoon: 'Bulan',
+        itemFlower: 'Bunga',
+        memoryMasterHint: 'Padankan gambar dengan perkataannya!'
+      },
+      en: {
+        appSubtitle: 'Play & Learn (Ages 4–9)',
+        heroGreeting: 'Hi Little Genius!',
+        defaultKidName: 'Smart Kid',
+        starsLabel: 'Stars',
+        nextRank: 'Next',
+        maxRankReached: 'Max Rank Reached!',
+        quotaFree: 'Free rounds left today',
+        quotaPro: 'PRO Plan Active • Unlimited Rounds & All Levels Unlocked',
+        upgradeBtnShort: 'UPGRADE',
+        proActiveShort: 'PRO ✓',
+        chooseGame: 'Choose a Game',
+        gameMathTitle: 'Quick Math',
+        gameMathDesc: 'Visual counting, addition, subtraction & multiplication.',
+        gameMemoryTitle: 'Memory Match',
+        gameMemoryDesc: 'Match cute animals, fruits & shape pairs.',
+        gameSpellTitle: 'Spell & Colors',
+        gameSpellDesc: 'Learn colors, shapes & build BM/EN vocabulary.',
+        lvl1Label: 'Level 1',
+        lvl2Label: 'Level 2',
+        lvl3Label: 'Level 3',
+        age45: '4–5 Yrs',
+        age67: '6–7 Yrs',
+        age89: '8–9 Yrs',
+        navPlay: 'Play',
+        navBadges: 'Badges',
+        navProgress: 'Progress',
+        navSettings: 'Settings',
+        backBtn: '← Back',
+        questionLabel: 'Question',
+        streakLabel: 'Streak',
+        movesLabel: 'Moves',
+        pairsLabel: 'Pairs',
+        mathCountHint: 'How many are there altogether?',
+        mathSolveHint: 'Pick the right answer!',
+        colorPrompt: 'What color is this object?',
+        shapePrompt: 'What shape is this?',
+        missingLetterPrompt: 'Pick the missing letter:',
+        wordBuilderPrompt: 'Arrange the letters to spell the word:',
+        clearWordBtn: 'Clear',
+        checkWordBtn: 'Check',
+        hintBtn: 'Hint',
+        correctFeedback: 'Awesome! Correct! +1 ★',
+        wrongFeedback: 'Nice try! Answer:',
+        spellWrongFeedback: 'Not quite yet, try rearranging!',
+        roundCompleteTitle: 'Great Job! Round Complete!',
+        roundSummaryMath: 'Score {score}/{total} • Earned +{stars} Stars!',
+        roundSummaryMemory: 'Finished in {moves} moves • Earned +{stars} Stars!',
+        roundNewBadgePrefix: 'New Badge Unlocked:',
+        btnHome: 'Home',
+        btnReplay: 'Play Again',
+        badgesTitle: 'Reward Badges Collection',
+        badgesSubtitle: 'Collect stars and finish challenges to unlock every badge!',
+        badgeUnlocked: 'Unlocked',
+        badgeLocked: 'Locked',
+        progressTitle: 'Learning Progress',
+        statTotalStars: 'Total Stars',
+        statRoundsPlayed: 'Rounds',
+        statAvgAcc: 'Accuracy',
+        chartTitle: 'Stars by Mini-Game',
+        historyTitle: 'Recent Rounds History',
+        loadSampleBtn: 'Sample Data',
+        filterAll: 'All',
+        filterMath: 'Math',
+        filterMemory: 'Memory',
+        filterSpell: 'Spell',
+        emptyHistory: 'No rounds played yet. Start a mini-game or load sample data!',
+        profileCardTitle: 'Kid Profile',
+        kidNamePlaceholder: 'e.g. Adam',
+        saveBtn: 'Save',
+        planCardTitle: 'Plan Status & PRO Access',
+        planFreeBadge: 'FREE',
+        planProBadge: 'PRO ACTIVE',
+        planFreeDesc: 'Free version includes Levels 1 & 2 across all games (10 rounds/day). Upgrade to PRO for Level 3 (ages 8–9), unlimited rounds & full history.',
+        planProDesc: 'Thank you! All levels (including Level 3), unlimited daily rounds, and the PRO Champion badge are unlocked.',
+        openUpgradeBtn: 'Upgrade to PRO / Enter Code',
+        prefsCardTitle: 'App Settings',
+        prefSoundLabel: 'Cheerful Sound Effects',
+        prefThemeLabel: 'Display Theme',
+        prefLangLabel: 'Interface Language',
+        soundOn: 'On',
+        soundOff: 'Muted',
+        themeLight: 'Light',
+        themeDark: 'Dark',
+        dataCardTitle: 'Backup & Data Management',
+        dataCardDesc: 'All learning progress is stored safely on this device (100% offline).',
+        exportJsonBtn: 'Export JSON',
+        importJsonBtn: 'Import JSON',
+        openResetModalBtn: 'Reset All Data',
+        upgradeModalTitle: 'Unlock Full PRO Access',
+        cmpFeatureCol: 'Feature',
+        cmpFreeCol: 'Free',
+        cmpProCol: 'PRO',
+        cmpRow1: '3 Mini-Games (Levels 1 & 2)',
+        cmpRow2: 'Level 3 Master Challenges (8–9 Yrs)',
+        cmpRow3: 'Daily Round Limit',
+        cmpRow4: 'Learning History Log',
+        cmpRow5: 'Exclusive PRO Champion Badge',
+        cmpFreeVal3: '10 / day',
+        cmpProVal3: 'Unlimited',
+        cmpFreeVal4: '10 records',
+        cmpProVal4: 'Unlimited',
+        payNowBtn: 'Pay Directly Now',
+        whatsappBtn: 'WhatsApp Owner (Get Code)',
+        redeemTitle: 'Already have a PRO Access Code?',
+        proCodePlaceholder: 'Enter code (e.g. DEMO-PRO)',
+        redeemBtn: 'Activate',
+        resetModalTitle: 'Reset All Data?',
+        resetModalDesc: 'All stars, badges, and game records will be cleared from this device. Your PRO status stays safe.',
+        cancelBtn: 'Cancel',
+        confirmResetBtn: 'Yes, Reset',
+        toastSavedName: 'Profile name updated!',
+        toastNameEmpty: 'Please enter a name first.',
+        toastProUnlocked: 'Congratulations! PRO access activated!',
+        toastProInvalid: 'Invalid access code. Please check again.',
+        toastDailyLimit: 'Daily 10 free rounds reached. Upgrade to PRO for unlimited play!',
+        toastProLevelLocked: 'Level 3 is a PRO feature! Unlock PRO for ages 8–9 challenges.',
+        toastExportOk: 'JSON backup downloaded.',
+        toastImportOk: 'JSON backup restored successfully!',
+        toastImportErr: 'Invalid or corrupted JSON file. Existing data preserved.',
+        toastResetOk: 'All records & stars have been reset.',
+        toastSampleLoaded: 'Sample data loaded!',
+        toastStorageErr: 'Browser storage full. Export and clear old data.',
+        toastLangChanged: 'Language switched to English.',
+        rank1: 'Little Sprout',
+        rank2: 'Smart Explorer',
+        rank3: 'Knowledge Hero',
+        rank4: 'Star Champion',
+        rank5: 'Smart Legend',
+        badge1Name: 'First Step',
+        badge1Desc: 'Complete 1 game round.',
+        badge2Name: 'Super Streak',
+        badge2Desc: 'Get 5 correct answers in a row.',
+        badge3Name: 'Math Whiz',
+        badge3Desc: 'Complete 3 Quick Math rounds.',
+        badge4Name: 'Sharp Memory',
+        badge4Desc: 'Complete 3 Memory Match rounds.',
+        badge5Name: 'Spelling Star',
+        badge5Desc: 'Complete 3 Spell & Colors rounds.',
+        badge6Name: 'Star Collector',
+        badge6Desc: 'Collect at least 40 stars.',
+        badge7Name: '3-World Explorer',
+        badge7Desc: 'Play all 3 mini-games.',
+        badge8Name: 'PRO Champion',
+        badge8Desc: 'Activate Bintang Pintar PRO.',
+        colorRed: 'Red',
+        colorBlue: 'Blue',
+        colorYellow: 'Yellow',
+        colorGreen: 'Green',
+        colorPurple: 'Purple',
+        colorOrange: 'Orange',
+        shapeCircle: 'Circle',
+        shapeSquare: 'Square',
+        shapeTriangle: 'Triangle',
+        shapeStar: 'Star',
+        shapeHeart: 'Heart',
+        shapeDiamond: 'Diamond',
+        itemCat: 'Cat',
+        itemDog: 'Dog',
+        itemApple: 'Apple',
+        itemSun: 'Sun',
+        itemFish: 'Fish',
+        itemCar: 'Car',
+        itemBook: 'Book',
+        itemTree: 'Tree',
+        itemDuck: 'Duck',
+        itemBall: 'Ball',
+        itemMoon: 'Moon',
+        itemFlower: 'Flower',
+        memoryMasterHint: 'Match each picture with its word!'
+      }
+    };
+
+    /* =========================================================================
+       4. STORAGE, VALIDATION & SANITIZATION LAYER
+       ========================================================================= */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function createDefaultState() {
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        lang: 'bm',
+        theme: 'light',
+        sound: true,
+        isPro: false,
+        kidName: '',
+        stars: 0,
+        bestStreak: 0,
+        dailyUsage: { date: getTodayKey(), rounds: 0 },
+        stats: {
+          math: { rounds: 0, stars: 0 },
+          memory: { rounds: 0, stars: 0 },
+          spell: { rounds: 0, stars: 0 }
+        },
+        badges: [],
+        history: []
+      };
+    }
+
+    function validateImportedPayload(raw) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+      const data = raw.data && typeof raw.data === 'object' ? raw.data : raw;
+      const version = Number(raw.schemaVersion ?? data.schemaVersion);
+      if (!Number.isInteger(version) || version < 1 || version > SCHEMA_VERSION) return null;
+      if (typeof data.stars !== 'number' || !Number.isFinite(data.stars) || data.stars < 0) return null;
+      if (!Array.isArray(data.history) || !Array.isArray(data.badges)) return null;
+      if (!data.stats || typeof data.stats !== 'object') return null;
+
+      const games = ['math', 'memory', 'spell'];
+      const cleanStats = {};
+      for (const g of games) {
+        const s = data.stats[g];
+        if (!s || typeof s.rounds !== 'number' || typeof s.stars !== 'number') return null;
+        cleanStats[g] = {
+          rounds: Math.max(0, Math.floor(s.rounds)),
+          stars: Math.max(0, Math.floor(s.stars))
+        };
+      }
+
+      const cleanHistory = [];
+      for (const item of data.history.slice(0, 200)) {
+        if (!item || typeof item !== 'object') return null;
+        if (!games.includes(item.game)) return null;
+        const lvl = Number(item.level);
+        const st = Number(item.stars);
+        const acc = Number(item.accuracy);
+        if (![1, 2, 3].includes(lvl) || !Number.isFinite(st) || !Number.isFinite(acc)) return null;
+        cleanHistory.push({
+          id: String(item.id || Date.now() + Math.random()),
+          game: item.game,
+          level: lvl,
+          stars: Math.max(0, Math.floor(st)),
+          accuracy: Math.max(0, Math.min(100, Math.round(acc))),
+          date: typeof item.date === 'string' ? item.date.slice(0, 32) : new Date().toISOString()
+        });
+      }
+
+      const cleanBadges = data.badges
+        .filter((b) => typeof b === 'string' && b.length <= 24)
+        .slice(0, 20);
+
+      const cleanDaily = (data.dailyUsage && typeof data.dailyUsage.date === 'string' && typeof data.dailyUsage.rounds === 'number')
+        ? { date: data.dailyUsage.date.slice(0, 16), rounds: Math.max(0, Math.floor(data.dailyUsage.rounds)) }
+        : { date: getTodayKey(), rounds: 0 };
+
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        lang: data.lang === 'en' ? 'en' : 'bm',
+        theme: data.theme === 'dark' ? 'dark' : 'light',
+        sound: typeof data.sound === 'boolean' ? data.sound : true,
+        isPro: Boolean(data.isPro),
+        kidName: typeof data.kidName === 'string' ? data.kidName.trim().slice(0, 24) : '',
+        stars: Math.max(0, Math.floor(data.stars)),
+        bestStreak: Math.max(0, Math.floor(Number(data.bestStreak) || 0)),
+        dailyUsage: cleanDaily,
+        stats: cleanStats,
+        badges: Array.from(new Set(cleanBadges)),
+        history: cleanHistory
+      };
+    }
+
+    function loadState() {
+      try {
+        const rawStr = localStorage.getItem(STORAGE_KEY);
+        if (!rawStr) return createDefaultState();
+        const parsed = JSON.parse(rawStr);
+        const validated = validateImportedPayload(parsed);
+        if (!validated) return createDefaultState();
+        if (validated.dailyUsage.date !== getTodayKey()) {
+          validated.dailyUsage = { date: getTodayKey(), rounds: 0 };
+        }
+        return validated;
+      } catch (err) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        if (err && err.name === 'QuotaExceededError') {
+          showToast(t('toastStorageErr'), 'error');
+        }
+      }
+    }
+
+    /* =========================================================================
+       5. STATE MANAGEMENT
+       ========================================================================= */
+    let state = loadState();
+    let activeTab = 'play';
+    let historyFilter = 'all';
+    let activeGame = null; // { type, level, ... }
+
+    function t(key) {
+      const dict = I18N_DICT[state.lang] || I18N_DICT.bm;
+      return dict[key] !== undefined ? dict[key] : key;
+    }
+
+    /* =========================================================================
+       6. CORE LOGIC: AUDIO SYNTH, SVG LIBRARY, RANK/BADGES, GAME ENGINES
+       ========================================================================= */
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = {
+          click: [{ f: 520, d: 0.06, w: 'sine' }],
+          correct: [{ f: 523.25, d: 0.1, w: 'triangle' }, { f: 659.25, d: 0.12, w: 'triangle', o: 0.09 }, { f: 783.99, d: 0.16, w: 'triangle', o: 0.18 }],
+          wrong: [{ f: 240, d: 0.14, w: 'sawtooth' }, { f: 195, d: 0.18, w: 'sawtooth', o: 0.12 }],
+          win: [
+            { f: 523.25, d: 0.1, w: 'triangle', o: 0 },
+            { f: 659.25, d: 0.1, w: 'triangle', o: 0.1 },
+            { f: 783.99, d: 0.1, w: 'triangle', o: 0.2 },
+            { f: 1046.5, d: 0.28, w: 'triangle', o: 0.3 }
+          ]
+        }[type] || [];
+
+        notes.forEach((n) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = n.w || 'sine';
+          osc.frequency.setValueAtTime(n.f, now + (n.o || 0));
+          gain.gain.setValueAtTime(0.14, now + (n.o || 0));
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (n.o || 0) + n.d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + (n.o || 0));
+          osc.stop(now + (n.o || 0) + n.d + 0.02);
+        });
+      } catch (e) {
+        // Silent fallback on restricted devices
+      }
+    }
+
+    const RANKS = [
+      { min: 0, key: 'rank1' },
+      { min: 25, key: 'rank2' },
+      { min: 65, key: 'rank3' },
+      { min: 130, key: 'rank4' },
+      { min: 220, key: 'rank5' }
+    ];
+
+    function getRankInfo(stars) {
+      let idx = 0;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (stars >= RANKS[i].min) idx = i;
+      }
+      const current = RANKS[idx];
+      const next = RANKS[idx + 1] || null;
+      const pct = next
+        ? Math.min(100, Math.round(((stars - current.min) / (next.min - current.min)) * 100))
+        : 100;
+      return { levelNum: idx + 1, current, next, pct };
+    }
+
+    const BADGE_DEFS = [
+      { id: 'first_step', nameKey: 'badge1Name', descKey: 'badge1Desc', color: '#4F46E5', check: (s) => getTotalRounds(s) >= 1 },
+      { id: 'super_streak', nameKey: 'badge2Name', descKey: 'badge2Desc', color: '#F59E0B', check: (s) => s.bestStreak >= 5 },
+      { id: 'math_whiz', nameKey: 'badge3Name', descKey: 'badge3Desc', color: '#2563EB', check: (s) => s.stats.math.rounds >= 3 },
+      { id: 'sharp_memory', nameKey: 'badge4Name', descKey: 'badge4Desc', color: '#DB2777', check: (s) => s.stats.memory.rounds >= 3 },
+      { id: 'spelling_star', nameKey: 'badge5Name', descKey: 'badge5Desc', color: '#D97706', check: (s) => s.stats.spell.rounds >= 3 },
+      { id: 'star_collector', nameKey: 'badge6Name', descKey: 'badge6Desc', color: '#16A34A', check: (s) => s.stars >= 40 },
+      { id: 'explorer_3', nameKey: 'badge7Name', descKey: 'badge7Desc', color: '#0891B2', check: (s) => s.stats.math.rounds >= 1 && s.stats.memory.rounds >= 1 && s.stats.spell.rounds >= 1 },
+      { id: 'pro_champ', nameKey: 'badge8Name', descKey: 'badge8Desc', color: '#EA580C', check: (s) => s.isPro }
+    ];
+
+    function getTotalRounds(s) {
+      return (s.stats.math.rounds || 0) + (s.stats.memory.rounds || 0) + (s.stats.spell.rounds || 0);
+    }
+
+    function evaluateBadges() {
+      const newlyUnlocked = [];
+      BADGE_DEFS.forEach((b) => {
+        if (!state.badges.includes(b.id) && b.check(state)) {
+          state.badges.push(b.id);
+          newlyUnlocked.push(b);
+        }
+      });
+      return newlyUnlocked;
+    }
+
+    // Inline SVG Graphics Library (100% Pure Offline)
+    function getItemSVG(id, size = 44) {
+      const svgs = {
+        cat: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><path d="M16 26L14 10l12 10h12l12-10-2 16a18 18 0 1 1-32 0z" fill="#FB923C"/><circle cx="25" cy="34" r="3" fill="#1E293B"/><circle cx="39" cy="34" r="3" fill="#1E293B"/><path d="M29 41l3 3 3-3" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        dog: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><ellipse cx="14" cy="34" rx="7" ry="14" fill="#92400E"/><ellipse cx="50" cy="34" rx="7" ry="14" fill="#92400E"/><circle cx="32" cy="34" r="17" fill="#D97706"/><circle cx="25" cy="31" r="3" fill="#1E293B"/><circle cx="39" cy="31" r="3" fill="#1E293B"/><ellipse cx="32" cy="39" rx="5" ry="3.5" fill="#1E293B"/></svg>`,
+        apple: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><path d="M32 16c0-6 5-9 10-9-1 5-4 9-10 9z" fill="#22C55E"/><path d="M32 20c-10-4-20 4-18 18 2 11 10 18 18 15 8 3 16-4 18-15 2-14-8-22-18-18z" fill="#EF4444"/><ellipse cx="24" cy="30" rx="3" ry="6" fill="#FCA5A5" opacity="0.6"/></svg>`,
+        sun: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="#FBBF24"/><g stroke="#F59E0B" stroke-width="4" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="13"/><line x1="32" y1="51" x2="32" y2="58"/><line x1="6" y1="32" x2="13" y2="32"/><line x1="51" y1="32" x2="58" y2="32"/><line x1="14" y1="14" x2="19" y2="19"/><line x1="45" y1="45" x2="50" y2="50"/><line x1="50" y1="14" x2="45" y2="19"/><line x1="19" y1="45" x2="14" y2="50"/></g></svg>`,
+        fish: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><polygon points="46,32 60,20 60,44" fill="#0284C7"/><ellipse cx="29" cy="32" rx="20" ry="13" fill="#38BDF8"/><circle cx="19" cy="29" r="3" fill="#0F172A"/><path d="M27 24c4 4 4 12 0 16" fill="none" stroke="#E0F2FE" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+        car: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><path d="M12 34l6-12h28l6 12v11H12z" fill="#6366F1"/><rect x="20" y="25" width="24" height="9" rx="2" fill="#E0E7FF"/><circle cx="20" cy="46" r="6" fill="#1E293B"/><circle cx="44" cy="46" r="6" fill="#1E293B"/></svg>`,
+        book: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="5" fill="#10B981"/><rect x="18" y="16" width="28" height="32" rx="2" fill="#ECFDF5"/><line x1="32" y1="16" x2="32" y2="48" stroke="#10B981" stroke-width="2.5"/></svg>`,
+        tree: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><rect x="27" y="40" width="10" height="16" rx="2" fill="#92400E"/><circle cx="32" cy="24" r="14" fill="#16A34A"/><circle cx="21" cy="32" r="11" fill="#22C55E"/><circle cx="43" cy="32" r="11" fill="#22C55E"/></svg>`,
+        duck: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><ellipse cx="32" cy="41" rx="18" ry="12" fill="#FACC15"/><circle cx="25" cy="24" r="10" fill="#FDE047"/><polygon points="10,25 18,22 18,28" fill="#F97316"/><circle cx="23" cy="22" r="2.2" fill="#1E293B"/></svg>`,
+        ball: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#EC4899"/><path d="M14 20c12 8 24 8 36 0M14 44c12-8 24-8 36 0" fill="none" stroke="#FFFFFF" stroke-width="3.5"/></svg>`,
+        moon: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><path d="M42 14a20 20 0 1 0 10 35A17 17 0 0 1 42 14z" fill="#A855F7"/></svg>`,
+        flower: `<svg width="${size}" height="${size}" viewBox="0 0 64 64"><circle cx="32" cy="17" r="9" fill="#F43F5E"/><circle cx="47" cy="28" r="9" fill="#F43F5E"/><circle cx="41" cy="45" r="9" fill="#F43F5E"/><circle cx="23" cy="45" r="9" fill="#F43F5E"/><circle cx="17" cy="28" r="9" fill="#F43F5E"/><circle cx="32" cy="32" r="9" fill="#FACC15"/></svg>`
+      };
+      return svgs[id] || svgs.apple;
+    }
+
+    function getShapeSVG(shapeId, colorHex, size = 76) {
+      const shapes = {
+        circle: `<circle cx="32" cy="32" r="23" fill="${colorHex}"/>`,
+        square: `<rect x="11" y="11" width="42" height="42" rx="7" fill="${colorHex}"/>`,
+        triangle: `<polygon points="32,8 56,52 8,52" fill="${colorHex}" stroke-linejoin="round"/>`,
+        star: `<path d="M32 6l7.8 15.8 17.4 2.5-12.6 12.3 3 17.4L32 45.8 16.4 54l3-17.4L6.8 24.3l17.4-2.5z" fill="${colorHex}"/>`,
+        heart: `<path d="M32 54C18 44 8 34 8 22a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 12-10 22-24 32z" fill="${colorHex}"/>`,
+        diamond: `<polygon points="32,6 56,32 32,58 8,32" fill="${colorHex}"/>`
+      };
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${shapes[shapeId] || shapes.circle}</svg>`;
+    }
+
+    function getMiniCounterSVG(colorHex) {
+      return `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${colorHex}"/><circle cx="9" cy="9" r="2.5" fill="#FFFFFF" opacity="0.55"/></svg>`;
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Check daily limit & PRO gate
+    function canStartGame(level) {
+      if (!state.isPro && !APP_CONFIG.freeLimits.unlockedLevels.includes(level)) {
+        showToast(t('toastProLevelLocked'), 'info');
+        openUpgradeModal();
+        return false;
+      }
+      if (state.dailyUsage.date !== getTodayKey()) {
+        state.dailyUsage = { date: getTodayKey(), rounds: 0 };
+      }
+      if (!state.isPro && state.dailyUsage.rounds >= APP_CONFIG.freeLimits.maxDailyRounds) {
+        showToast(t('toastDailyLimit'), 'info');
+        openUpgradeModal();
+        return false;
+      }
+      return true;
+    }
+
+    /* ---------------- GAME 1: QUICK MATH ---------------- */
+    function buildMathQuestion(level) {
+      let a, b, op, answer, isVisual = false;
+      if (level === 1) {
+        a = randInt(1, 5);
+        b = randInt(1, 5);
+        op = '+';
+        answer = a + b;
+        isVisual = true;
+      } else if (level === 2) {
+        op = Math.random() < 0.55 ? '+' : '-';
+        if (op === '+') {
+          a = randInt(3, 12);
+          b = randInt(2, 9);
+          answer = a + b;
+        } else {
+          a = randInt(6, 18);
+          b = randInt(1, a - 1);
+          answer = a - b;
+        }
+      } else {
+        const roll = Math.random();
+        if (roll < 0.5) {
+          op = '×';
+          a = randInt(2, 9);
+          b = randInt(2, 9);
+          answer = a * b;
+        } else if (roll < 0.78) {
+          op = '÷';
+          b = randInt(2, 9);
+          answer = randInt(2, 9);
+          a = b * answer;
+        } else {
+          op = Math.random() < 0.5 ? '+' : '-';
+          if (op === '+') {
+            a = randInt(15, 48);
+            b = randInt(12, 45);
+            answer = a + b;
+          } else {
+            a = randInt(35, 95);
+            b = randInt(12, a - 5);
+            answer = a - b;
+          }
+        }
+      }
+
+      const opts = new Set([answer]);
+      let guard = 0;
+      while (opts.size < 4 && guard < 40) {
+        guard++;
+        const delta = randInt(1, level === 3 ? 10 : 4) * (Math.random() < 0.5 ? -1 : 1);
+        const cand = answer + delta;
+        if (cand >= 0 && cand !== answer) opts.add(cand);
+      }
+      while (opts.size < 4) opts.add(answer + opts.size + 1);
+
+      return { a, b, op, answer, isVisual, options: shuffle(Array.from(opts)) };
+    }
+
+    function startMathGame(level) {
+      if (!canStartGame(level)) return;
+      playTone('click');
+      activeGame = {
+        type: 'math',
+        level,
+        total: 8,
+        current: 0,
+        score: 0,
+        streak: 0,
+        locked: false,
+        question: buildMathQuestion(level)
+      };
+      showArena();
+      renderArena();
+    }
+
+    function handleMathAnswer(val, btnEl) {
+      if (!activeGame || activeGame.locked) return;
+      activeGame.locked = true;
+      const q = activeGame.question;
+      const isRight = val === q.answer;
+      const buttons = document.querySelectorAll('#arenaBody .choice-btn');
+      buttons.forEach((b) => {
+        b.disabled = true;
+        if (Number(b.dataset.val) === q.answer) b.classList.add('correct');
+      });
+
+      if (isRight) {
+        playTone('correct');
+        activeGame.score++;
+        activeGame.streak++;
+        if (activeGame.streak > state.bestStreak) state.bestStreak = activeGame.streak;
+        showToast(t('correctFeedback'), 'success');
+      } else {
+        playTone('wrong');
+        activeGame.streak = 0;
+        if (btnEl) {
+          btnEl.classList.add('wrong', 'shake');
+        }
+        showToast(`${t('wrongFeedback')} ${q.answer}`, 'error');
+      }
+
+      setTimeout(() => {
+        if (!activeGame || activeGame.type !== 'math') return;
+        activeGame.current++;
+        if (activeGame.current >= activeGame.total) {
+          const starsEarned = Math.max(1, activeGame.score + (activeGame.level === 3 ? 2 : 0));
+          const acc = Math.round((activeGame.score / activeGame.total) * 100);
+          finishGameRound('math', activeGame.level, starsEarned, acc, {
+            score: activeGame.score,
+            total: activeGame.total
+          });
+        } else {
+          activeGame.locked = false;
+          activeGame.question = buildMathQuestion(activeGame.level);
+          renderArena();
+        }
+      }, 850);
+    }
+
+    /* ---------------- GAME 2: MEMORY MATCH ---------------- */
+    const MEMORY_ITEMS = [
+      { id: 'cat', key: 'itemCat' },
+      { id: 'dog', key: 'itemDog' },
+      { id: 'apple', key: 'itemApple' },
+      { id: 'sun', key: 'itemSun' },
+      { id: 'fish', key: 'itemFish' },
+      { id: 'car', key: 'itemCar' },
+      { id: 'book', key: 'itemBook' },
+      { id: 'tree', key: 'itemTree' },
+      { id: 'duck', key: 'itemDuck' },
+      { id: 'ball', key: 'itemBall' },
+      { id: 'moon', key: 'itemMoon' },
+      { id: 'flower', key: 'itemFlower' }
+    ];
+
+    function startMemoryGame(level) {
+      if (!canStartGame(level)) return;
+      playTone('click');
+      const pairCount = level === 1 ? 3 : level === 2 ? 6 : 8;
+      const chosen = shuffle(MEMORY_ITEMS).slice(0, pairCount);
+      const cards = [];
+      chosen.forEach((item, idx) => {
+        // Level 3 pairs Picture card with Word card for bilingual mastery!
+        cards.push({ uid: `${idx}-a`, pairId: item.id, key: item.key, mode: 'pic', flipped: false, matched: false });
+        cards.push({ uid: `${idx}-b`, pairId: item.id, key: item.key, mode: level === 3 ? 'word' : 'pic', flipped: false, matched: false });
+      });
+
+      activeGame = {
+        type: 'memory',
+        level,
+        pairCount,
+        matchedPairs: 0,
+        moves: 0,
+        streak: 0,
+        flippedIndices: [],
+        locked: false,
+        cards: shuffle(cards)
+      };
+      showArena();
+      renderArena();
+    }
+
+    function handleMemoryFlip(index) {
+      if (!activeGame || activeGame.type !== 'memory' || activeGame.locked) return;
+      const card = activeGame.cards[index];
+      if (!card || card.flipped || card.matched) return;
+
+      playTone('click');
+      card.flipped = true;
+      activeGame.flippedIndices.push(index);
+      renderArena();
+
+      if (activeGame.flippedIndices.length === 2) {
+        activeGame.locked = true;
+        activeGame.moves++;
+        const [i1, i2] = activeGame.flippedIndices;
+        const c1 = activeGame.cards[i1];
+        const c2 = activeGame.cards[i2];
+
+        if (c1.pairId === c2.pairId) {
+          c1.matched = true;
+          c2.matched = true;
+          activeGame.matchedPairs++;
+          activeGame.streak++;
+          if (activeGame.streak > state.bestStreak) state.bestStreak = activeGame.streak;
+          playTone('correct');
+          activeGame.flippedIndices = [];
+          activeGame.locked = false;
+          renderArena();
+
+          if (activeGame.matchedPairs >= activeGame.pairCount) {
+            const idealMoves = activeGame.pairCount;
+            const acc = Math.min(100, Math.max(40, Math.round((idealMoves / activeGame.moves) * 100)));
+            const starsEarned = (activeGame.level === 3 ? 6 : activeGame.level === 2 ? 4 : 3) + (acc >= 75 ? 2 : 0);
+            setTimeout(() => {
+              finishGameRound('memory', activeGame.level, starsEarned, acc, {
+                moves: activeGame.moves
+              });
+            }, 450);
+          }
+        } else {
+          activeGame.streak = 0;
+          setTimeout(() => {
+            if (!activeGame || activeGame.type !== 'memory') return;
+            c1.flipped = false;
+            c2.flipped = false;
+            activeGame.flippedIndices = [];
+            activeGame.locked = false;
+            renderArena();
+          }, 720);
+        }
+      }
+    }
+
+    /* ---------------- GAME 3: SPELL & COLORS ---------------- */
+    const COLORS_BANK = [
+      { id: 'red', hex: '#EF4444', key: 'colorRed' },
+      { id: 'blue', hex: '#3B82F6', key: 'colorBlue' },
+      { id: 'yellow', hex: '#EAB308', key: 'colorYellow' },
+      { id: 'green', hex: '#22C55E', key: 'colorGreen' },
+      { id: 'purple', hex: '#A855F7', key: 'colorPurple' },
+      { id: 'orange', hex: '#F97316', key: 'colorOrange' }
+    ];
+
+    const SHAPES_BANK = [
+      { id: 'circle', key: 'shapeCircle' },
+      { id: 'square', key: 'shapeSquare' },
+      { id: 'triangle', key: 'shapeTriangle' },
+      { id: 'star', key: 'shapeStar' },
+      { id: 'heart', key: 'shapeHeart' },
+      { id: 'diamond', key: 'shapeDiamond' }
+    ];
+
+    const SPELL_WORDS = [
+      { item: 'cat', bm: 'KUCING', en: 'CAT' },
+      { item: 'dog', bm: 'ANJING', en: 'DOG' },
+      { item: 'apple', bm: 'EPAL', en: 'APPLE' },
+      { item: 'fish', bm: 'IKAN', en: 'FISH' },
+      { item: 'book', bm: 'BUKU', en: 'BOOK' },
+      { item: 'ball', bm: 'BOLA', en: 'BALL' },
+      { item: 'duck', bm: 'ITIK', en: 'DUCK' },
+      { item: 'moon', bm: 'BULAN', en: 'MOON' },
+      { item: 'tree', bm: 'POKOK', en: 'TREE' },
+      { item: 'car', bm: 'KERETA', en: 'CAR' },
+      { item: 'flower', bm: 'BUNGA', en: 'FLOWER' },
+      { item: 'sun', bm: 'SURIA', en: 'SUN' }
+    ];
+
+    function buildSpellQuestion(level) {
+      if (level === 1) {
+        const isColor = Math.random() < 0.55;
+        if (isColor) {
+          const target = COLORS_BANK[randInt(0, COLORS_BANK.length - 1)];
+          const shape = SHAPES_BANK[randInt(0, SHAPES_BANK.length - 1)];
+          const distractors = shuffle(COLORS_BANK.filter((c) => c.id !== target.id)).slice(0, 3);
+          return {
+            mode: 'color',
+            shapeId: shape.id,
+            colorHex: target.hex,
+            answerKey: target.key,
+            options: shuffle([target.key, ...distractors.map((d) => d.key)])
+          };
+        } else {
+          const target = SHAPES_BANK[randInt(0, SHAPES_BANK.length - 1)];
+          const color = COLORS_BANK[randInt(0, COLORS_BANK.length - 1)];
+          const distractors = shuffle(SHAPES_BANK.filter((s) => s.id !== target.id)).slice(0, 3);
+          return {
+            mode: 'shape',
+            shapeId: target.id,
+            colorHex: color.hex,
+            answerKey: target.key,
+            options: shuffle([target.key, ...distractors.map((d) => d.key)])
+          };
+        }
+      }
+
+      const entry = SPELL_WORDS[randInt(0, SPELL_WORDS.length - 1)];
+      const word = (state.lang === 'en' ? entry.en : entry.bm).toUpperCase();
+
+      if (level === 2) {
+        const missingIdx = randInt(0, word.length - 1);
+        const answerChar = word[missingIdx];
+        const alphabet = 'AEIOUBCDFGHKLMNPRST';
+        const opts = new Set([answerChar]);
+        while (opts.size < 4) {
+          opts.add(alphabet[randInt(0, alphabet.length - 1)]);
+        }
+        return {
+          mode: 'missing',
+          item: entry.item,
+          word,
+          missingIdx,
+          answerChar,
+          options: shuffle(Array.from(opts))
+        };
+      }
+
+      // Level 3: Full scrambled word builder
+      const letters = word.split('').map((ch, i) => ({ id: i, ch, used: false }));
+      let scrambled = shuffle(letters);
+      if (scrambled.map((x) => x.ch).join('') === word && letters.length > 1) {
+        scrambled = scrambled.reverse();
+      }
+      return {
+        mode: 'builder',
+        item: entry.item,
+        word,
+        tiles: scrambled,
+        picked: []
+      };
+    }
+
+    function startSpellGame(level) {
+      if (!canStartGame(level)) return;
+      playTone('click');
+      activeGame = {
+        type: 'spell',
+        level,
+        total: 6,
+        current: 0,
+        score: 0,
+        streak: 0,
+        locked: false,
+        question: buildSpellQuestion(level)
+      };
+      showArena();
+      renderArena();
+    }
+
+    function handleSpellChoice(selected, btnEl) {
+      if (!activeGame || activeGame.type !== 'spell' || activeGame.locked) return;
+      activeGame.locked = true;
+      const q = activeGame.question;
+      const expected = q.mode === 'missing' ? q.answerChar : q.answerKey;
+      const isRight = selected === expected;
+
+      const buttons = document.querySelectorAll('#arenaBody .choice-btn');
+      buttons.forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.val === expected) b.classList.add('correct');
+      });
+
+      if (isRight) {
+        playTone('correct');
+        activeGame.score++;
+        activeGame.streak++;
+        if (activeGame.streak > state.bestStreak) state.bestStreak = activeGame.streak;
+        showToast(t('correctFeedback'), 'success');
+      } else {
+        playTone('wrong');
+        activeGame.streak = 0;
+        if (btnEl) btnEl.classList.add('wrong', 'shake');
+        const label = q.mode === 'missing' ? q.word : t(expected);
+        showToast(`${t('wrongFeedback')} ${label}`, 'error');
+      }
+
+      setTimeout(advanceSpellRound, 900);
+    }
+
+    function handleBuilderTap(tileIndex) {
+      if (!activeGame || activeGame.type !== 'spell' || activeGame.locked) return;
+      const q = activeGame.question;
+      const tile = q.tiles[tileIndex];
+      if (!tile || tile.used) return;
+      playTone('click');
+      tile.used = true;
+      q.picked.push(tileIndex);
+      renderArena();
+    }
+
+    function handleBuilderClear() {
+      if (!activeGame || activeGame.type !== 'spell' || activeGame.locked) return;
+      const q = activeGame.question;
+      q.tiles.forEach((tile) => { tile.used = false; });
+      q.picked = [];
+      playTone('click');
+      renderArena();
+    }
+
+    function handleBuilderCheck() {
+      if (!activeGame || activeGame.type !== 'spell' || activeGame.locked) return;
+      const q = activeGame.question;
+      const built = q.picked.map((idx) => q.tiles[idx].ch).join('');
+      if (built.length < q.word.length) {
+        showToast(t('spellWrongFeedback'), 'info');
+        return;
+      }
+      if (built === q.word) {
+        activeGame.locked = true;
+        playTone('correct');
+        activeGame.score++;
+        activeGame.streak++;
+        if (activeGame.streak > state.bestStreak) state.bestStreak = activeGame.streak;
+        showToast(t('correctFeedback'), 'success');
+        setTimeout(advanceSpellRound, 850);
+      } else {
+        playTone('wrong');
+        activeGame.streak = 0;
+        showToast(t('spellWrongFeedback'), 'error');
+        handleBuilderClear();
+      }
+    }
+
+    function handleBuilderHint() {
+      if (!activeGame || activeGame.type !== 'spell' || activeGame.locked) return;
+      const q = activeGame.question;
+      const nextPos = q.picked.length;
+      if (nextPos >= q.word.length) return;
+      const neededChar = q.word[nextPos];
+      const matchIdx = q.tiles.findIndex((tile) => !tile.used && tile.ch === neededChar);
+      if (matchIdx !== -1) {
+        handleBuilderTap(matchIdx);
+      }
+    }
+
+    function advanceSpellRound() {
+      if (!activeGame || activeGame.type !== 'spell') return;
+      activeGame.current++;
+      if (activeGame.current >= activeGame.total) {
+        const starsEarned = Math.max(1, activeGame.score + (activeGame.level === 3 ? 3 : 1));
+        const acc = Math.round((activeGame.score / activeGame.total) * 100);
+        finishGameRound('spell', activeGame.level, starsEarned, acc, {
+          score: activeGame.score,
+          total: activeGame.total
+        });
+      } else {
+        activeGame.locked = false;
+        activeGame.question = buildSpellQuestion(activeGame.level);
+        renderArena();
+      }
+    }
+
+    function finishGameRound(gameType, level, starsEarned, accuracy, meta) {
+      playTone('win');
+      state.stars += starsEarned;
+      state.stats[gameType].rounds += 1;
+      state.stats[gameType].stars += starsEarned;
+
+      if (state.dailyUsage.date !== getTodayKey()) {
+        state.dailyUsage = { date: getTodayKey(), rounds: 0 };
+      }
+      state.dailyUsage.rounds += 1;
+
+      state.history.unshift({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        game: gameType,
+        level,
+        stars: starsEarned,
+        accuracy,
+        date: new Date().toISOString()
+      });
+
+      const maxHist = state.isPro ? 100 : APP_CONFIG.freeLimits.maxHistoryItems;
+      if (state.history.length > maxHist) {
+        state.history = state.history.slice(0, maxHist);
+      }
+
+      const newBadges = evaluateBadges();
+      saveState();
+
+      // Open Round Complete Modal
+      const starsCount = accuracy >= 85 ? 3 : accuracy >= 55 ? 2 : 1;
+      const starRow = document.getElementById('roundStarsGraphic');
+      starRow.innerHTML = [1, 2, 3].map((n) => `
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="${n <= starsCount ? '#FBBF24' : '#CBD5E1'}" aria-hidden="true">
+          <path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/>
+        </svg>
+      `).join('');
+
+      document.getElementById('roundModalTitle').textContent = t('roundCompleteTitle');
+      const summaryEl = document.getElementById('roundModalSummary');
+      if (gameType === 'memory') {
+        summaryEl.textContent = t('roundSummaryMemory')
+          .replace('{moves}', meta.moves)
+          .replace('{stars}', starsEarned);
+      } else {
+        summaryEl.textContent = t('roundSummaryMath')
+          .replace('{score}', meta.score)
+          .replace('{total}', meta.total)
+          .replace('{stars}', starsEarned);
+      }
+
+      const newBadgeEl = document.getElementById('roundNewBadges');
+      if (newBadges.length > 0) {
+        newBadgeEl.style.display = 'block';
+        newBadgeEl.textContent = `${t('roundNewBadgePrefix')} ${newBadges.map((b) => t(b.nameKey)).join(', ')}`;
+      } else {
+        newBadgeEl.style.display = 'none';
+      }
+
+      document.getElementById('roundModal').classList.add('open');
+      renderAllUI();
+    }
+
+    /* =========================================================================
+       7. UI RENDERER & EVENT LISTENERS
+       ========================================================================= */
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      activeGame = null;
+      document.querySelectorAll('.view-section').forEach((v) => v.classList.remove('active'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      renderAllUI();
+    }
+
+    function showArena() {
+      document.querySelectorAll('.view-section').forEach((v) => v.classList.remove('active'));
+      document.getElementById('view-arena').classList.add('active');
+    }
+
+    function renderLevelButtons(containerId, gameType) {
+      const el = document.getElementById(containerId);
+      const levels = [
+        { lvl: 1, label: t('lvl1Label'), age: t('age45') },
+        { lvl: 2, label: t('lvl2Label'), age: t('age67') },
+        { lvl: 3, label: t('lvl3Label'), age: t('age89') }
+      ];
+      el.innerHTML = levels.map((item) => {
+        const isLocked = !state.isPro && !APP_CONFIG.freeLimits.unlockedLevels.includes(item.lvl);
+        return `
+          <button type="button" class="level-btn ${isLocked ? 'locked-pro' : ''}" data-game="${gameType}" data-level="${item.lvl}">
+            <span>${escapeHTML(item.label)} ${isLocked ? '<span class="pro-tag">PRO</span>' : ''}</span>
+            <span class="lvl-age">${escapeHTML(item.age)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderArena() {
+      if (!activeGame) return;
+      document.getElementById('arenaBackBtn').textContent = t('backBtn');
+      const statsEl = document.getElementById('arenaStats');
+      const barEl = document.getElementById('arenaProgressBar');
+      const bodyEl = document.getElementById('arenaBody');
+
+      if (activeGame.type === 'math') {
+        const pct = Math.round((activeGame.current / activeGame.total) * 100);
+        barEl.style.width = `${pct}%`;
+        statsEl.innerHTML = `
+          <span class="stat-pill">${escapeHTML(t('questionLabel'))} ${activeGame.current + 1}/${activeGame.total}</span>
+          <span class="stat-pill">🔥 ${escapeHTML(t('streakLabel'))} ${activeGame.streak}</span>
+        `;
+
+        const q = activeGame.question;
+        let visualHTML = '';
+        if (q.isVisual) {
+          const groupA = Array.from({ length: q.a }, () => getMiniCounterSVG('#4F46E5')).join('');
+          const groupB = Array.from({ length: q.b }, () => getMiniCounterSVG('#F59E0B')).join('');
+          visualHTML = `
+            <div class="visual-counters">
+              <div class="counter-group">${groupA}</div>
+              <strong style="font-size: 1.4rem;">+</strong>
+              <div class="counter-group">${groupB}</div>
+            </div>
+          `;
+        }
+
+        bodyEl.innerHTML = `
+          <div class="prompt-box pop-in">
+            <div style="font-size: 0.86rem; font-weight: 700; color: var(--text-secondary);">
+              ${escapeHTML(q.isVisual ? t('mathCountHint') : t('mathSolveHint'))}
+            </div>
+            ${visualHTML}
+            <div class="math-equation">${q.a} ${q.op} ${q.b} = ?</div>
+          </div>
+          <div class="choices-grid" style="margin-top: 14px;">
+            ${q.options.map((opt) => `
+              <button type="button" class="choice-btn" data-val="${opt}">${opt}</button>
+            `).join('')}
+          </div>
+        `;
+
+        bodyEl.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => handleMathAnswer(Number(btn.dataset.val), btn));
+        });
+      } else if (activeGame.type === 'memory') {
+        const pct = Math.round((activeGame.matchedPairs / activeGame.pairCount) * 100);
+        barEl.style.width = `${pct}%`;
+        statsEl.innerHTML = `
+          <span class="stat-pill">${escapeHTML(t('pairsLabel'))} ${activeGame.matchedPairs}/${activeGame.pairCount}</span>
+          <span class="stat-pill">${escapeHTML(t('movesLabel'))} ${activeGame.moves}</span>
+        `;
+
+        const colsClass = activeGame.level === 1 ? 'cols-3' : 'cols-4';
+        const hintLine = activeGame.level === 3
+          ? `<div style="text-align:center; font-size:0.84rem; font-weight:700; color:var(--primary); margin-bottom:10px;">${escapeHTML(t('memoryMasterHint'))}</div>`
+          : '';
+
+        bodyEl.innerHTML = `
+          ${hintLine}
+          <div class="memory-grid ${colsClass}">
+            ${activeGame.cards.map((c, idx) => {
+              const revealed = c.flipped || c.matched;
+              let content = '<span style="font-size:1.5rem;">?</span>';
+              if (revealed) {
+                content = c.mode === 'word'
+                  ? `<span class="mem-card-word" style="font-size:0.86rem;">${escapeHTML(t(c.key))}</span>`
+                  : `${getItemSVG(c.pairId, 40)}<span class="mem-card-word">${escapeHTML(t(c.key))}</span>`;
+              }
+              return `
+                <button type="button" class="mem-card ${c.flipped ? 'flipped' : ''} ${c.matched ? 'matched' : ''}" data-idx="${idx}" aria-label="Card ${idx + 1}">
+                  ${content}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        bodyEl.querySelectorAll('.mem-card').forEach((btn) => {
+          btn.addEventListener('click', () => handleMemoryFlip(Number(btn.dataset.idx)));
+        });
+      } else if (activeGame.type === 'spell') {
+        const pct = Math.round((activeGame.current / activeGame.total) * 100);
+        barEl.style.width = `${pct}%`;
+        statsEl.innerHTML = `
+          <span class="stat-pill">${escapeHTML(t('questionLabel'))} ${activeGame.current + 1}/${activeGame.total}</span>
+          <span class="stat-pill">🔥 ${escapeHTML(t('streakLabel'))} ${activeGame.streak}</span>
+        `;
+
+        const q = activeGame.question;
+        if (q.mode === 'color' || q.mode === 'shape') {
+          const promptText = q.mode === 'color' ? t('colorPrompt') : t('shapePrompt');
+          bodyEl.innerHTML = `
+            <div class="prompt-box pop-in">
+              <div style="font-size: 0.92rem; font-weight: 800;">${escapeHTML(promptText)}</div>
+              <div>${getShapeSVG(q.shapeId, q.colorHex, 88)}</div>
+            </div>
+            <div class="choices-grid" style="margin-top: 14px;">
+              ${q.options.map((optKey) => `
+                <button type="button" class="choice-btn" style="font-size: 1rem;" data-val="${escapeHTML(optKey)}">${escapeHTML(t(optKey))}</button>
+              `).join('')}
+            </div>
+          `;
+          bodyEl.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => handleSpellChoice(btn.dataset.val, btn));
+          });
+        } else if (q.mode === 'missing') {
+          const slotsHTML = q.word.split('').map((ch, idx) => `
+            <span class="spell-slot ${idx === q.missingIdx ? 'missing' : ''}">${idx === q.missingIdx ? '?' : escapeHTML(ch)}</span>
+          `).join('');
+
+          bodyEl.innerHTML = `
+            <div class="prompt-box pop-in">
+              <div style="font-size: 0.9rem; font-weight: 800;">${escapeHTML(t('missingLetterPrompt'))}</div>
+              <div>${getItemSVG(q.item, 72)}</div>
+              <div class="spell-slots">${slotsHTML}</div>
+            </div>
+            <div class="choices-grid" style="margin-top: 14px;">
+              ${q.options.map((ch) => `
+                <button type="button" class="choice-btn" data-val="${escapeHTML(ch)}">${escapeHTML(ch)}</button>
+              `).join('')}
+            </div>
+          `;
+          bodyEl.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => handleSpellChoice(btn.dataset.val, btn));
+          });
+        } else {
+          // Level 3 Word Builder
+          const slotsHTML = q.word.split('').map((_, idx) => {
+            const pickedTileIdx = q.picked[idx];
+            const ch = pickedTileIdx !== undefined ? q.tiles[pickedTileIdx].ch : '';
+            return `<span class="spell-slot ${ch ? 'filled' : ''}">${escapeHTML(ch)}</span>`;
+          }).join('');
+
+          bodyEl.innerHTML = `
+            <div class="prompt-box pop-in">
+              <div style="font-size: 0.9rem; font-weight: 800;">${escapeHTML(t('wordBuilderPrompt'))}</div>
+              <div>${getItemSVG(q.item, 72)}</div>
+              <div class="spell-slots">${slotsHTML}</div>
+            </div>
+            <div class="letter-bank" style="margin-top: 14px;">
+              ${q.tiles.map((tile, idx) => `
+                <button type="button" class="letter-tile" data-tile="${idx}" ${tile.used ? 'disabled' : ''}>${escapeHTML(tile.ch)}</button>
+              `).join('')}
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 8px; margin-top: 14px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="builderClearBtn">${escapeHTML(t('clearWordBtn'))}</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="builderHintBtn">${escapeHTML(t('hintBtn'))}</button>
+              <button type="button" class="btn btn-primary btn-sm" id="builderCheckBtn">${escapeHTML(t('checkWordBtn'))}</button>
+            </div>
+          `;
+
+          bodyEl.querySelectorAll('.letter-tile').forEach((btn) => {
+            btn.addEventListener('click', () => handleBuilderTap(Number(btn.dataset.tile)));
+          });
+          document.getElementById('builderClearBtn').addEventListener('click', handleBuilderClear);
+          document.getElementById('builderHintBtn').addEventListener('click', handleBuilderHint);
+          document.getElementById('builderCheckBtn').addEventListener('click', handleBuilderCheck);
+        }
+      }
+    }
+
+    function renderBadgesView() {
+      document.getElementById('badgesTitle').textContent = t('badgesTitle');
+      document.getElementById('badgesSubtitle').textContent = t('badgesSubtitle');
+      document.getElementById('badgesCountPill').textContent = `${state.badges.length} / ${BADGE_DEFS.length}`;
+
+      const grid = document.getElementById('badgesGrid');
+      grid.innerHTML = BADGE_DEFS.map((b) => {
+        const unlocked = state.badges.includes(b.id);
+        return `
+          <div class="badge-card ${unlocked ? 'unlocked' : 'locked'}">
+            <div class="badge-icon" style="border: 2px solid ${unlocked ? b.color : 'var(--border)'};">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="${unlocked ? b.color : '#94A3B8'}" aria-hidden="true">
+                <path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>
+              </svg>
+            </div>
+            <h3 class="badge-name">${escapeHTML(t(b.nameKey))}</h3>
+            <p class="badge-desc">${escapeHTML(t(b.descKey))}</p>
+            <span class="stat-pill" style="font-size: 0.7rem;">${escapeHTML(unlocked ? t('badgeUnlocked') : t('badgeLocked'))}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProgressView() {
+      document.getElementById('progressTitle').textContent = t('progressTitle');
+      document.getElementById('chartTitle').textContent = t('chartTitle');
+      document.getElementById('historyTitle').textContent = t('historyTitle');
+      document.getElementById('loadSampleBtn').textContent = t('loadSampleBtn');
+
+      const totalRounds = getTotalRounds(state);
+      const avgAcc = state.history.length
+        ? Math.round(state.history.reduce((sum, item) => sum + item.accuracy, 0) / state.history.length)
+        : 0;
+
+      document.getElementById('progressSummaryGrid').innerHTML = `
+        <div class="summary-box">
+          <div class="summary-val">${state.stars}</div>
+          <div class="summary-lbl">${escapeHTML(t('statTotalStars'))}</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-val">${totalRounds}</div>
+          <div class="summary-lbl">${escapeHTML(t('statRoundsPlayed'))}</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-val">${avgAcc}%</div>
+          <div class="summary-lbl">${escapeHTML(t('statAvgAcc'))}</div>
+        </div>
+      `;
+
+      // Pure Offline Inline SVG Bar Chart
+      const chartData = [
+        { label: t('filterMath'), val: state.stats.math.stars, color: '#3B82F6' },
+        { label: t('filterMemory'), val: state.stats.memory.stars, color: '#EC4899' },
+        { label: t('filterSpell'), val: state.stats.spell.stars, color: '#F59E0B' }
+      ];
+      const maxVal = Math.max(10, ...chartData.map((d) => d.val));
+      const barsSVG = chartData.map((d, i) => {
+        const barW = 64;
+        const x = 34 + i * 108;
+        const h = Math.max(6, Math.round((d.val / maxVal) * 98));
+        const y = 114 - h;
+        return `
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="10" fill="${d.color}"/>
+          <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${d.val} ★</text>
+          <text x="${x + barW / 2}" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${escapeHTML(d.label)}</text>
+        `;
+      }).join('');
+
+      document.getElementById('starsChartContainer').innerHTML = `
+        <svg viewBox="0 0 348 148" width="100%" height="148" role="img" aria-label="${escapeHTML(t('chartTitle'))}">
+          <line x1="16" y1="115" x2="332" y2="115" stroke="var(--border)" stroke-width="2"/>
+          ${barsSVG}
+        </svg>
+      `;
+
+      // Filter buttons
+      const filters = [
+        { id: 'all', label: t('filterAll') },
+        { id: 'math', label: t('filterMath') },
+        { id: 'memory', label: t('filterMemory') },
+        { id: 'spell', label: t('filterSpell') }
+      ];
+      const filterRow = document.getElementById('historyFilterRow');
+      filterRow.innerHTML = filters.map((f) => `
+        <button type="button" class="chip-btn ${historyFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${escapeHTML(f.label)}</button>
+      `).join('');
+      filterRow.querySelectorAll('.chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          historyFilter = btn.dataset.filter;
+          renderProgressView();
+        });
+      });
+
+      const listEl = document.getElementById('historyList');
+      const items = historyFilter === 'all'
+        ? state.history
+        : state.history.filter((h) => h.game === historyFilter);
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="empty-state"><div>${escapeHTML(t('emptyHistory'))}</div></div>`;
+      } else {
+        const gameNames = {
+          math: t('gameMathTitle'),
+          memory: t('gameMemoryTitle'),
+          spell: t('gameSpellTitle')
+        };
+        listEl.innerHTML = items.map((item) => {
+          const dt = new Date(item.date);
+          const dateLabel = Number.isNaN(dt.getTime())
+            ? ''
+            : dt.toLocaleDateString(state.lang === 'en' ? 'en-MY' : 'ms-MY', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          return `
+            <div class="history-item">
+              <div class="history-meta">
+                <div class="history-title">${escapeHTML(gameNames[item.game] || item.game)} • ${escapeHTML(t(`lvl${item.level}Label`))}</div>
+                <div class="history-sub">${escapeHTML(dateLabel)} • ${item.accuracy}%</div>
+              </div>
+              <div class="history-score">+${item.stars} ★</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderSettingsView() {
+      document.getElementById('profileCardTitle').textContent = t('profileCardTitle');
+      const nameInput = document.getElementById('kidNameInput');
+      nameInput.placeholder = t('kidNamePlaceholder');
+      if (document.activeElement !== nameInput) {
+        nameInput.value = state.kidName;
+      }
+      document.getElementById('saveKidNameBtn').textContent = t('saveBtn');
+
+      document.getElementById('planCardTitle').textContent = t('planCardTitle');
+      document.getElementById('settingsPlanBadge').textContent = state.isPro ? t('planProBadge') : t('planFreeBadge');
+      document.getElementById('settingsPlanDesc').textContent = state.isPro ? t('planProDesc') : t('planFreeDesc');
+      document.getElementById('openUpgradeFromSettingsBtn').textContent = t('openUpgradeBtn');
+      document.getElementById('openUpgradeFromSettingsBtn').style.display = state.isPro ? 'none' : 'inline-flex';
+
+      document.getElementById('prefsCardTitle').textContent = t('prefsCardTitle');
+      document.getElementById('prefSoundLabel').textContent = t('prefSoundLabel');
+      document.getElementById('prefSoundBtn').textContent = state.sound ? t('soundOn') : t('soundOff');
+      document.getElementById('prefThemeLabel').textContent = t('prefThemeLabel');
+      document.getElementById('prefThemeBtn').textContent = state.theme === 'dark' ? t('themeDark') : t('themeLight');
+      document.getElementById('prefLangLabel').textContent = t('prefLangLabel');
+      document.getElementById('prefLangBtn').textContent = state.lang.toUpperCase();
+
+      document.getElementById('dataCardTitle').textContent = t('dataCardTitle');
+      document.getElementById('dataCardDesc').textContent = t('dataCardDesc');
+      document.getElementById('exportJsonBtn').textContent = t('exportJsonBtn');
+      document.getElementById('importJsonBtn').textContent = t('importJsonBtn');
+      document.getElementById('openResetModalBtn').textContent = t('openResetModalBtn');
+    }
+
+    function renderUpgradeModalContent() {
+      document.getElementById('upgradeModalTitle').textContent = t('upgradeModalTitle');
+      document.getElementById('upgradePriceBanner').textContent = APP_CONFIG.proPriceDisplay[state.lang] || APP_CONFIG.proPriceDisplay.bm;
+      document.getElementById('cmpFeatureCol').textContent = t('cmpFeatureCol');
+      document.getElementById('cmpFreeCol').textContent = t('cmpFreeCol');
+      document.getElementById('cmpProCol').textContent = t('cmpProCol');
+
+      const rows = [
+        [t('cmpRow1'), '✓', '✓'],
+        [t('cmpRow2'), '✕', '✓'],
+        [t('cmpRow3'), t('cmpFreeVal3'), t('cmpProVal3')],
+        [t('cmpRow4'), t('cmpFreeVal4'), t('cmpProVal4')],
+        [t('cmpRow5'), '✕', '✓']
+      ];
+      document.getElementById('compareTableBody').innerHTML = rows.map((r) => `
+        <tr>
+          <td>${escapeHTML(r[0])}</td>
+          <td>${escapeHTML(r[1])}</td>
+          <td><strong>${escapeHTML(r[2])}</strong></td>
+        </tr>
+      `).join('');
+
+      const payLink = document.getElementById('payNowLink');
+      payLink.href = APP_CONFIG.paymentUrl;
+      payLink.textContent = t('payNowBtn');
+
+      const waMsg = APP_CONFIG.whatsappMessage[state.lang] || APP_CONFIG.whatsappMessage.bm;
+      const waLink = document.getElementById('whatsappLink');
+      waLink.href = `https://wa.me/${encodeURIComponent(APP_CONFIG.whatsappNumber)}?text=${encodeURIComponent(waMsg)}`;
+      waLink.textContent = t('whatsappBtn');
+
+      document.getElementById('redeemTitle').textContent = t('redeemTitle');
+      document.getElementById('proCodeInput').placeholder = t('proCodePlaceholder');
+      document.getElementById('redeemCodeBtn').textContent = t('redeemBtn');
+    }
+
+    function openUpgradeModal() {
+      renderUpgradeModalContent();
+      document.getElementById('proCodeInput').value = '';
+      document.getElementById('upgradeModal').classList.add('open');
+    }
+
+    function renderAllUI() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.lang = state.lang === 'en' ? 'en' : 'ms';
+
+      // Header
+      document.getElementById('headerBrandName').textContent = APP_CONFIG.brandName;
+      document.getElementById('headerSubtitle').textContent = t('appSubtitle');
+      const proBtn = document.getElementById('headerProBtn');
+      proBtn.textContent = state.isPro ? t('proActiveShort') : t('upgradeBtnShort');
+      proBtn.classList.toggle('is-pro', state.isPro);
+
+      document.getElementById('soundToggleBtn').innerHTML = state.sound
+        ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>'
+        : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+      document.getElementById('themeToggleBtn').innerHTML = state.theme === 'dark'
+        ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+        : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+
+      document.getElementById('langToggleBtn').textContent = state.lang === 'bm' ? 'EN' : 'BM';
+
+      // Bottom Nav labels
+      document.getElementById('navPlayLabel').textContent = t('navPlay');
+      document.getElementById('navBadgesLabel').textContent = t('navBadges');
+      document.getElementById('navProgressLabel').textContent = t('navProgress');
+      document.getElementById('navSettingsLabel').textContent = t('navSettings');
+
+      // Hero
+      const rank = getRankInfo(state.stars);
+      document.getElementById('heroGreeting').textContent = t('heroGreeting');
+      document.getElementById('heroKidName').textContent = state.kidName || t('defaultKidName');
+      document.getElementById('heroRankChip').textContent = `${t('lvl1Label').split(' ')[0]} ${rank.levelNum} • ${t(rank.current.key)}`;
+      document.getElementById('heroStars').textContent = state.stars;
+      document.getElementById('heroStarsLabel').textContent = t('starsLabel');
+      document.getElementById('heroNextRankLabel').textContent = rank.next
+        ? `${t('nextRank')}: ${t(rank.next.key)}`
+        : t('maxRankReached');
+      document.getElementById('heroXpText').textContent = rank.next
+        ? `${state.stars} / ${rank.next.min} ★`
+        : `${state.stars} ★`;
+      document.getElementById('heroXpBar').style.width = `${rank.pct}%`;
+
+      // Quota Banner
+      if (state.dailyUsage.date !== getTodayKey()) {
+        state.dailyUsage = { date: getTodayKey(), rounds: 0 };
+      }
+      const quotaBanner = document.getElementById('quotaBanner');
+      const quotaText = document.getElementById('quotaText');
+      const quotaUpgradeBtn = document.getElementById('quotaUpgradeBtn');
+      if (state.isPro) {
+        quotaBanner.classList.add('pro-active');
+        quotaText.textContent = t('quotaPro');
+        quotaUpgradeBtn.style.display = 'none';
+      } else {
+        quotaBanner.classList.remove('pro-active');
+        const left = Math.max(0, APP_CONFIG.freeLimits.maxDailyRounds - state.dailyUsage.rounds);
+        quotaText.textContent = `${t('quotaFree')}: ${left} / ${APP_CONFIG.freeLimits.maxDailyRounds}`;
+        quotaUpgradeBtn.textContent = t('upgradeBtnShort');
+        quotaUpgradeBtn.style.display = 'inline-block';
+      }
+
+      // Game Hub
+      document.getElementById('chooseGameTitle').textContent = t('chooseGame');
+      document.getElementById('gameMathTitle').textContent = t('gameMathTitle');
+      document.getElementById('gameMathDesc').textContent = t('gameMathDesc');
+      document.getElementById('gameMemoryTitle').textContent = t('gameMemoryTitle');
+      document.getElementById('gameMemoryDesc').textContent = t('gameMemoryDesc');
+      document.getElementById('gameSpellTitle').textContent = t('gameSpellTitle');
+      document.getElementById('gameSpellDesc').textContent = t('gameSpellDesc');
+
+      renderLevelButtons('mathLevelBtns', 'math');
+      renderLevelButtons('memoryLevelBtns', 'memory');
+      renderLevelButtons('spellLevelBtns', 'spell');
+
+      // Modals static texts
+      document.getElementById('roundHomeBtn').textContent = t('btnHome');
+      document.getElementById('roundReplayBtn').textContent = t('btnReplay');
+      document.getElementById('resetModalTitle').textContent = t('resetModalTitle');
+      document.getElementById('resetModalDesc').textContent = t('resetModalDesc');
+      document.getElementById('cancelResetBtn').textContent = t('cancelBtn');
+      document.getElementById('confirmResetBtn').textContent = t('confirmResetBtn');
+
+      // Active sub-views
+      renderBadgesView();
+      renderProgressView();
+      renderSettingsView();
+      if (activeGame) renderArena();
+    }
+
+    function bindEvents() {
+      // Header toggles
+      document.getElementById('headerProBtn').addEventListener('click', openUpgradeModal);
+      document.getElementById('quotaUpgradeBtn').addEventListener('click', openUpgradeModal);
+      document.getElementById('openUpgradeFromSettingsBtn').addEventListener('click', openUpgradeModal);
+
+      const toggleSound = () => {
+        state.sound = !state.sound;
+        saveState();
+        renderAllUI();
+        if (state.sound) playTone('click');
+      };
+      document.getElementById('soundToggleBtn').addEventListener('click', toggleSound);
+      document.getElementById('prefSoundBtn').addEventListener('click', toggleSound);
+
+      const toggleTheme = () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderAllUI();
+        playTone('click');
+      };
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('prefThemeBtn').addEventListener('click', toggleTheme);
+
+      const toggleLang = () => {
+        state.lang = state.lang === 'bm' ? 'en' : 'bm';
+        saveState();
+        renderAllUI();
+        if (document.getElementById('upgradeModal').classList.contains('open')) {
+          renderUpgradeModalContent();
+        }
+        showToast(t('toastLangChanged'), 'info');
+      };
+      document.getElementById('langToggleBtn').addEventListener('click', toggleLang);
+      document.getElementById('prefLangBtn').addEventListener('click', toggleLang);
+
+      // Bottom nav
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playTone('click');
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      // Delegated game level launch
+      document.getElementById('view-play').addEventListener('click', (e) => {
+        const btn = e.target.closest('.level-btn');
+        if (!btn) return;
+        const g = btn.dataset.game;
+        const lvl = Number(btn.dataset.level);
+        if (g === 'math') startMathGame(lvl);
+        else if (g === 'memory') startMemoryGame(lvl);
+        else if (g === 'spell') startSpellGame(lvl);
+      });
+
+      // Arena back
+      document.getElementById('arenaBackBtn').addEventListener('click', () => {
+        playTone('click');
+        switchTab('play');
+      });
+
+      // Round complete modal buttons
+      document.getElementById('roundHomeBtn').addEventListener('click', () => {
+        document.getElementById('roundModal').classList.remove('open');
+        switchTab('play');
+      });
+
+      document.getElementById('roundReplayBtn').addEventListener('click', () => {
+        document.getElementById('roundModal').classList.remove('open');
+        if (!activeGame) return switchTab('play');
+        const { type, level } = activeGame;
+        if (type === 'math') startMathGame(level);
+        else if (type === 'memory') startMemoryGame(level);
+        else if (type === 'spell') startSpellGame(level);
+      });
+
+      // Upgrade modal
+      document.getElementById('closeUpgradeModalBtn').addEventListener('click', () => {
+        document.getElementById('upgradeModal').classList.remove('open');
+      });
+
+      document.getElementById('redeemCodeBtn').addEventListener('click', () => {
+        const input = document.getElementById('proCodeInput');
+        const entered = input.value.trim().toUpperCase();
+        const validCodes = APP_CONFIG.proCodes.map((c) => String(c).trim().toUpperCase());
+        if (entered && validCodes.includes(entered)) {
+          state.isPro = true;
+          evaluateBadges();
+          saveState();
+          playTone('win');
+          document.getElementById('upgradeModal').classList.remove('open');
+          renderAllUI();
+          showToast(t('toastProUnlocked'), 'success');
+        } else {
+          playTone('wrong');
+          showToast(t('toastProInvalid'), 'error');
+        }
+      });
+
+      // Save kid name
+      document.getElementById('saveKidNameBtn').addEventListener('click', () => {
+        const val = document.getElementById('kidNameInput').value.trim();
+        if (!val) {
+          showToast(t('toastNameEmpty'), 'error');
+          return;
+        }
+        state.kidName = val.slice(0, 24);
+        saveState();
+        renderAllUI();
+        showToast(t('toastSavedName'), 'success');
+      });
+
+      // Sample data
+      document.getElementById('loadSampleBtn').addEventListener('click', () => {
+        const now = Date.now();
+        const samples = [
+          { id: `s-${now}-1`, game: 'math', level: 1, stars: 8, accuracy: 100, date: new Date(now - 7200000).toISOString() },
+          { id: `s-${now}-2`, game: 'memory', level: 2, stars: 6, accuracy: 86, date: new Date(now - 3600000).toISOString() },
+          { id: `s-${now}-3`, game: 'spell', level: 2, stars: 6, accuracy: 83, date: new Date(now - 1200000).toISOString() }
+        ];
+        samples.forEach((s) => {
+          state.stars += s.stars;
+          state.stats[s.game].rounds += 1;
+          state.stats[s.game].stars += s.stars;
+          state.history.unshift(s);
+        });
+        state.bestStreak = Math.max(state.bestStreak, 6);
+        const maxHist = state.isPro ? 100 : APP_CONFIG.freeLimits.maxHistoryItems;
+        state.history = state.history.slice(0, maxHist);
+        evaluateBadges();
+        saveState();
+        renderAllUI();
+        showToast(t('toastSampleLoaded'), 'success');
+      });
+
+      // Export JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = {
+          appName: APP_CONFIG.brandName,
+          appVersion: APP_CONFIG.appVersion,
+          schemaVersion: SCHEMA_VERSION,
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `bintang-pintar-backup-${getTodayKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(t('toastExportOk'), 'success');
+      });
+
+      // Import JSON with strict validation
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const validated = validateImportedPayload(parsed);
+            if (!validated) {
+              showToast(t('toastImportErr'), 'error');
+              return;
+            }
+            state = validated;
+            evaluateBadges();
+            saveState();
+            renderAllUI();
+            showToast(t('toastImportOk'), 'success');
+          } catch (err) {
+            showToast(t('toastImportErr'), 'error');
+          }
+        };
+        reader.onerror = () => showToast(t('toastImportErr'), 'error');
+        reader.readAsText(file);
+      });
+
+      // Reset confirmation modal
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        document.getElementById('resetModal').classList.add('open');
+      });
+      const closeReset = () => document.getElementById('resetModal').classList.remove('open');
+      document.getElementById('closeResetModalBtn').addEventListener('click', closeReset);
+      document.getElementById('cancelResetBtn').addEventListener('click', closeReset);
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        const keepPro = state.isPro;
+        const keepLang = state.lang;
+        const keepTheme = state.theme;
+        const keepSound = state.sound;
+        state = createDefaultState();
+        state.isPro = keepPro;
+        state.lang = keepLang;
+        state.theme = keepTheme;
+        state.sound = keepSound;
+        if (state.isPro) evaluateBadges();
+        saveState();
+        closeReset();
+        renderAllUI();
+        showToast(t('toastResetOk'), 'info');
+      });
+
+      // Close modal on backdrop click
+      ['upgradeModal', 'resetModal'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', (e) => {
+          if (e.target === el) el.classList.remove('open');
+        });
+      });
+    }
+
+    /* =========================================================================
+       8. INIT
+       ========================================================================= */
+    function init() {
+      evaluateBadges();
+      bindEvents();
+      renderAllUI();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
