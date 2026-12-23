@@ -1,423 +1,154 @@
 <!DOCTYPE html>
-<html lang="ms" data-theme="light">
+<html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#4F46E5">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="Bintang Pintar — Aplikasi permainan pendidikan kanak-kanak (4–9 tahun) 100% offline.">
-  <title>Bintang Pintar — Main Sambil Belajar</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M32 10l6.6 13.4 14.8 2.1-10.7 10.4 2.5 14.7L32 43.7l-13.2 6.9 2.5-14.7L10.6 25.5l14.8-2.1z' fill='%23FBBF24' stroke='%23FFFFFF' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      --bg: #F6F7FB;
-      --bg-elevated: #FFFFFF;
-      --bg-soft: #EEF2FF;
-      --bg-muted: #F1F5F9;
-      --text: #1E1B4B;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --border: #E2E8F0;
-      --primary: #4F46E5;
-      --primary-hover: #4338CA;
-      --primary-soft: #E0E7FF;
-      --secondary: #0EA5E9;
-      --accent: #F59E0B;
-      --accent-soft: #FEF3C7;
-      --success: #16A34A;
-      --success-soft: #DCFCE7;
-      --danger: #DC2626;
-      --danger-soft: #FEE2E2;
-      --pro-bg: linear-gradient(135deg, #F59E0B, #EA580C);
-      --shadow-sm: 0 2px 8px rgba(30, 27, 75, 0.06);
-      --shadow-md: 0 8px 24px rgba(30, 27, 75, 0.10);
-      --radius-sm: 12px;
-      --radius-md: 18px;
-      --radius-lg: 24px;
-      --nav-height: 70px;
-      --header-height: 62px;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pintar24 — Pakej 24 Game Pendidikan KSPK & KSSR</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4F46E5" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER HUB UTAMA -->
+  <header class="topbar" id="mainHeader">
+    <div class="profile-pill" id="btnSwitchProfile" role="button" tabindex="0">
+      <span class="avatar" id="activeAvatar">🦁</span>
+      <div class="profile-meta">
+        <span class="profile-name" id="activeName">Aiman</span>
+        <span class="profile-stars">⭐ <strong id="activeStars">0</strong></span>
+      </div>
+    </div>
 
-    [data-theme="dark"] {
-      --bg: #0F172A;
-      --bg-elevated: #1E293B;
-      --bg-soft: #1E1B4B;
-      --bg-muted: #334155;
-      --text: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --border: #334155;
-      --primary: #818CF8;
-      --primary-hover: #6366F1;
-      --primary-soft: #312E81;
-      --secondary: #38BDF8;
-      --accent: #FBBF24;
-      --accent-soft: #451A03;
-      --success: #4ADE80;
-      --success-soft: #14532D;
-      --danger: #F87171;
-      --danger-soft: #7F1D1D;
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
-    }
+    <div class="header-actions">
+      <button class="btn-pro-badge" id="btnUnlockPro">🔓 Buka Pro</button>
+      <button class="btn-icon" id="btnParentGate" title="Mod Ibu Bapa">👨‍👩‍👧</button>
+    </div>
+  </header>
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+  <!-- PAPARAN HUB UTAMA -->
+  <main id="hubView" class="container">
+    <!-- Penapis Modul -->
+    <nav class="module-tabs" id="moduleTabs">
+      <button class="tab active" data-mod="all">Semua (24)</button>
+      <button class="tab" data-mod="1">KSPK Asas</button>
+      <button class="tab" data-mod="2">Membaca</button>
+      <button class="tab" data-mod="3">Matematik</button>
+      <button class="tab" data-mod="4">Jawi & Logik</button>
+    </nav>
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--text);
-      font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
+    <!-- Grid 24 Game -->
+    <section class="game-grid" id="gameGrid"></section>
+  </main>
 
-    button, input, select {
-      font-family: inherit;
-      font-size: 1rem;
-      color: inherit;
-    }
+  <!-- PAPARAN KANVAS GAME (AKTIF BILA MAIN) -->
+  <section id="gameView" class="game-view hidden">
+    <div class="game-topbar">
+      <button class="btn-back" id="btnExitGame">⬅️ Menu</button>
+      <h2 id="currentGameTitle" class="game-title">Tajuk Game</h2>
+      <div class="game-profile-mini" id="gameProfileMini">🦁 ⭐ 0</div>
+    </div>
+    <div id="gameStage" class="game-stage"></div>
+  </section>
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
-      touch-action: manipulation;
-    }
+  <!-- MODAL: PILIH / TAMBAH PROFIL ANAK -->
+  <div class="modal hidden" id="modalProfile">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Pilih Profil Anak</h3>
+        <button class="btn-close" data-close="modalProfile">✖</button>
+      </div>
+      <div id="profileList" class="profile-list"></div>
+      <hr />
+      <h4>Tambah Anak Baru (Maks 5)</h4>
+      <form id="formAddProfile" class="stack-form">
+        <input type="text" id="newChildName" placeholder="Nama anak (cth: Sofia)" maxlength="15" required />
+        <input type="number" id="newChildAge" placeholder="Umur (4–9)" min="3" max="12" value="6" required />
+        <div class="avatar-picker" id="avatarPicker">
+          <button type="button" class="av-opt selected" data-av="🦁">🦁</button>
+          <button type="button" class="av-opt" data-av="🐰">🐰</button>
+          <button type="button" class="av-opt" data-av="🐼">🐼</button>
+          <button type="button" class="av-opt" data-av="🦖">🦖</button>
+          <button type="button" class="av-opt" data-av="🦄">🦄</button>
+          <button type="button" class="av-opt" data-av="🦊">🦊</button>
+          <button type="button" class="av-opt" data-av="🐱">🐱</button>
+          <button type="button" class="av-opt" data-av="🚀">🚀</button>
+        </div>
+        <button type="submit" class="btn-primary">➕ Simpan Profil</button>
+      </form>
+    </div>
+  </div>
 
-    .app-shell {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      max-width: 640px;
-      margin: 0 auto;
-      position: relative;
-      background: var(--bg);
-    }
+  <!-- MODAL: BUKA KUNCI PRO (KOD AKSES) -->
+  <div class="modal hidden" id="modalUnlock">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🔓 Akses Seumur Hidup</h3>
+        <button class="btn-close" data-close="modalUnlock">✖</button>
+      </div>
+      <p class="muted">Masukkan Kod Akses anda untuk membuka semua 24 game KSPK & KSSR tanpa had dan tanpa iklan.</p>
+      <form id="formUnlock" class="stack-form">
+        <input type="text" id="inputAccessCode" placeholder="Contoh: PINTAR2026" autocomplete="off" required />
+        <button type="submit" class="btn-primary">Aktifkan Sekarang</button>
+        <p id="unlockMsg" class="status-msg"></p>
+      </form>
+    </div>
+  </div>
 
-    /* Header */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      min-height: var(--header-height);
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
-    }
+  <!-- MODAL: PARENT GATE (SOALAN DARAB) -->
+  <div class="modal hidden" id="modalParentGate">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🔒 Mod Ibu Bapa</h3>
+        <button class="btn-close" data-close="modalParentGate">✖</button>
+      </div>
+      <p class="muted">Selesaikan soalan ini untuk masuk:</p>
+      <div class="gate-question" id="gateQuestion">6 × 7 = ?</div>
+      <form id="formParentGate" class="stack-form">
+        <input type="number" id="gateAnswer" placeholder="Jawapan anda" required />
+        <button type="submit" class="btn-primary">Masuk</button>
+      </form>
+    </div>
+  </div>
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+  <!-- MODAL: DASHBOARD IBU BAPA (LAPORAN & BACKUP) -->
+  <div class="modal hidden" id="modalParentDash">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3>📊 Laporan & Tetapan Ibu Bapa</h3>
+        <button class="btn-close" data-close="modalParentDash">✖</button>
+      </div>
 
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
-    }
+      <div id="parentReportArea" class="report-area"></div>
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+      <hr />
+      <h4>💾 Sandaran Data (Pindah Peranti)</h4>
+      <p class="muted small">Salin kod sandaran ini jika mahu pindahkan rekod bintang & status Pro ke telefon lain.</p>
+      <div class="backup-row">
+        <button class="btn-secondary" id="btnExportBackup">Salin Kod Backup</button>
+        <button class="btn-secondary" id="btnImportBackup">Tampal Kod Backup</button>
+      </div>
+      <textarea id="backupBox" class="backup-box" rows="2" placeholder="Kod sandaran akan muncul di sini..."></textarea>
+    </div>
+  </div>
 
-    .brand-name {
-      font-weight: 800;
-      font-size: 1rem;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+  <!-- SKRIP TERAS -->
+  <script src="core.js"></script>
 
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+  <!-- DATA SILIBUS (Akan diisi dalam Fasa 3) -->
+  <!-- <script src="data/mod1_kspk.js"></script> -->
+  <!-- <script src="data/mod2_baca.js"></script> -->
+  <!-- <script src="data/mod3_math.js"></script> -->
+  <!-- <script src="data/mod4_jawi.js"></script> -->
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 12px;
-      background: var(--bg-muted);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 0 8px;
-      border: 1px solid var(--border);
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.95);
-    }
-
-    .pro-pill-btn {
-      min-height: 44px;
-      padding: 0 11px;
-      border-radius: 12px;
-      background: var(--pro-bg);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 0.78rem;
-      letter-spacing: 0.03em;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 3px 0 rgba(180, 83, 9, 0.35);
-      transition: transform 0.12s ease;
-    }
-
-    .pro-pill-btn.is-pro {
-      background: var(--success);
-      box-shadow: 0 3px 0 rgba(22, 101, 52, 0.35);
-    }
-
-    .pro-pill-btn:active {
-      transform: translateY(2px);
-    }
-
-    /* Main Content */
-    .app-main {
-      flex: 1;
-      padding: 14px 14px calc(var(--nav-height) + 22px);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .view-section {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .view-section.active {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.86); opacity: 0; }
-      70% { transform: scale(1.04); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    .shake {
-      animation: shake 0.3s ease;
-    }
-
-    .pop-in {
-      animation: popIn 0.28s ease;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hero-card {
-      background: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%);
-      color: #FFFFFF;
-      border: none;
-      position: relative;
-      overflow: hidden;
-    }
-
-    [data-theme="dark"] .hero-card {
-      background: linear-gradient(135deg, #3730A3 0%, #0369A1 100%);
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .hero-greeting {
-      font-size: 0.85rem;
-      opacity: 0.92;
-      font-weight: 600;
-    }
-
-    .hero-name {
-      font-size: 1.3rem;
-      font-weight: 900;
-      margin: 2px 0 4px;
-      line-height: 1.2;
-    }
-
-    .rank-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .star-counter {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 16px;
-      padding: 8px 12px;
-      text-align: center;
-      min-width: 78px;
-      flex-shrink: 0;
-    }
-
-    .star-counter-val {
-      font-size: 1.3rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .star-counter-lbl {
-      font-size: 0.7rem;
-      font-weight: 700;
-      opacity: 0.9;
-    }
-
-    .hero-progress-wrap {
-      margin-top: 12px;
-    }
-
-    .hero-progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      opacity: 0.95;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: #FBBF24;
-      transition: width 0.35s ease;
-    }
-
-    .progress-track.neutral {
-      background: var(--bg-muted);
-    }
-
-    .progress-track.neutral .progress-fill {
-      background: var(--primary);
-    }
-
-    .quota-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--accent-soft);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .quota-banner.pro-active {
-      background: var(--success-soft);
-      border-color: rgba(22, 163, 74, 0.35);
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .section-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin: 0;
-    }
-
-    /* Game Hub Cards */
-    .games-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .game-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      box-shadow: var(--shadow-sm);
+  <!-- ENJIN GAME (Akan diisi dalam Fasa 3) -->
+  <!-- <script src="games/engine_kuiz.js"></script> -->
+  <!-- <script src="games/engine_padan.js"></script> -->
+  <!-- <script src="games/engine_susun.js"></script> -->
+  <!-- <script src="games/engine_kira.js"></script> -->
+  <!-- <script src="games/engine_memori.js"></script> -->
+</body>
+</html>
+var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 12px;
